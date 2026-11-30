@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ram Charan — BTech-ECE & Script Writer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            bgDark: '#05080b',
+            cardDark: '#0a1017',
+            borderDark: '#16222f',
+            cyanGlow: '#4ce8f4',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #05080b;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    .ambient-glow {
+      background: radial-gradient(circle at 80% 10%, rgba(76, 232, 244, 0.14) 0%, rgba(5, 8, 11, 0) 50%);
+    }
+    .card-gradient-1 {
+      background: linear-gradient(145deg, rgba(16, 42, 67, 0.45) 0%, rgba(10, 16, 23, 0.95) 60%);
+    }
+    .card-gradient-2 {
+      background: linear-gradient(145deg, rgba(20, 48, 58, 0.4) 0%, rgba(10, 16, 23, 0.95) 60%);
+    }
+    /* Custom subtle scrollbar inside story reader */
+    .story-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .story-scroll::-webkit-scrollbar-track {
+      background: #05080b;
+    }
+    .story-scroll::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    .story-scroll::-webkit-scrollbar-thumb:hover {
+      background: #4ce8f4;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyanGlow selection:text-bgDark">
+
+  <!-- Ambient Top Glow -->
+  <div class="fixed inset-0 ambient-glow pointer-events-none z-0"></div>
+
+  <!-- Floating Pill Navbar -->
+  <header class="fixed top-4 left-0 right-0 z-40 px-4">
+    <nav class="max-w-xl mx-auto bg-[#0b1219]/85 backdrop-blur-md border border-borderDark rounded-full px-4 py-2.5 flex items-center justify-between shadow-lg shadow-black/40">
+      <a href="#" class="w-9 h-9 rounded-full border border-cyanGlow/40 flex items-center justify-center font-mono text-xs font-bold text-cyanGlow tracking-wider hover:bg-cyanGlow/10 transition">
+        RC
+      </a>
+      <button id="menuBtn" aria-label="Toggle Menu" class="w-9 h-9 rounded-full border border-borderDark flex flex-col items-center justify-center gap-1 hover:border-cyanGlow/50 transition">
+        <span class="w-4 h-0.5 bg-slate-300"></span>
+        <span class="w-4 h-0.5 bg-slate-300"></span>
+      </button>
+    </nav>
+
+    <!-- Dropdown Mobile Menu -->
+    <div id="mobileMenu" class="hidden max-w-xl mx-auto mt-2 bg-[#0b1219]/95 backdrop-blur-md border border-borderDark rounded-2xl p-4 shadow-2xl">
+      <div class="flex flex-col space-y-3 font-mono text-xs tracking-widest uppercase text-slate-300">
+        <a href="#why" class="menu-link hover:text-cyanGlow py-1">01 / The Why</a>
+        <a href="#worlds" class="menu-link hover:text-cyanGlow py-1">02 / The Worlds</a>
+        <a href="#craft" class="menu-link hover:text-cyanGlow py-1">03 / The Craft</a>
+        <a href="#contact" class="menu-link hover:text-cyanGlow py-1">04 / Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-xl mx-auto px-5 pt-28 pb-16">
+
+    <!-- HERO SECTION -->
+    <section class="mb-20">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="w-7 h-[2px] bg-cyanGlow"></span>
+        <p class="font-mono text-[11px] tracking-[0.22em] text-slate-400 uppercase leading-relaxed">
+          Student / BTech-ECE / Script Writer
+        </p>
+      </div>
+
+      <h1 class="text-5xl sm:text-6xl font-extrabold tracking-tight leading-[1.02] mb-6">
+        <span class="block text-white">RAM</span>
+        <span class="block text-cyanGlow">CHARAN</span>
+      </h1>
+
+      <p class="text-xl sm:text-2xl font-medium text-slate-100 leading-snug mb-6">
+        An <span class="text-cyanGlow">eudaimonic</span> storyteller building bright ideas from the beautiful chaos of engineering.
+      </p>
+
+      <p class="text-slate-400 text-base leading-relaxed mb-8">
+        Scripts with a pulse. Characters with a point of view. Stories that leave the room a little different than they found it.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-wrap gap-3 mb-12">
+        <a href="#worlds" class="inline-flex items-center gap-2 bg-cyanGlow text-bgDark font-mono text-xs font-bold tracking-wider uppercase px-6 py-3.5 rounded-full hover:brightness-110 transition">
+          Explore The Work <span>→</span>
+        </a>
+        <a href="#contact" class="inline-flex items-center gap-2 border border-borderDark bg-cardDark/60 text-slate-200 font-mono text-xs font-medium tracking-wider uppercase px-6 py-3.5 rounded-full hover:border-cyanGlow/50 transition">
+          Get In Touch <span>↘</span>
+        </a>
+      </div>
+
+      <!-- Quote Box -->
+      <div class="border-l-2 border-cyanGlow pl-4 py-1">
+        <p class="font-mono text-xs tracking-[0.16em] text-slate-300 uppercase leading-relaxed">
+          “Hunger is what there with me with skills!!!”
+        </p>
+      </div>
+    </section>
+
+    <!-- 01 / THE WHY -->
+    <section id="why" class="mb-20 pt-4">
+      <p class="font-mono text-[11px] tracking-[0.22em] text-cyanGlow uppercase mb-3">
+        01 / The Why
+      </p>
+      <h2 class="text-3xl sm:text-4xl font-bold leading-tight mb-6">
+        <span class="text-white block">Good stories</span>
+        <span class="text-cyanGlow block">make good lives.</span>
+      </h2>
+
+      <div class="space-y-4 text-slate-400 text-base leading-relaxed mb-10">
+        <p>
+          I am Ram Charan — an ECE student who sees the world as a collection of signals, scenes, and stories waiting for the right frequency.
+        </p>
+        <p>
+          To be eudaimonic is to chase a life that feels deeply lived, not just successfully completed. That is the lens I bring to every script: curiosity at the start, empathy in the middle, and a reason to keep watching at the end.
+        </p>
+      </div>
+
+      <!-- Mini Stats Row -->
+      <div class="grid grid-cols-2 gap-6 border-t border-b border-borderDark py-6 mb-8">
+        <div>
+          <div class="text-2xl font-bold text-white mb-1">B.Tech</div>
+          <div class="font-mono text-[10px] tracking-[0.18em] text-slate-400 uppercase">ECE / In Progress</div>
+        </div>
+        <div>
+          <div class="text-2xl font-bold text-cyanGlow mb-1">05</div>
+          <div class="font-mono text-[10px] tracking-[0.18em] text-slate-400 uppercase">Story Worlds</div>
+        </div>
+        <div class="col-span-2 pt-2">
+          <div class="text-3xl font-bold text-cyanGlow leading-none mb-1">∞</div>
+          <div class="font-mono text-[10px] tracking-[0.18em] text-slate-400 uppercase">Curiosity Mode</div>
+        </div>
+      </div>
+
+      <!-- 3 Pillar Cards -->
+      <div class="space-y-4">
+        <div class="bg-cardDark border border-borderDark rounded-2xl p-6">
+          <div class="font-mono text-xs text-cyanGlow mb-4">01</div>
+          <h3 class="text-2xl font-bold text-white tracking-wide uppercase mb-2">Explore</h3>
+          <p class="text-slate-400 text-sm">Ask better questions.</p>
+        </div>
+
+        <div class="bg-cardDark border border-borderDark rounded-2xl p-6">
+          <div class="font-mono text-xs text-cyanGlow mb-4">02</div>
+          <h3 class="text-2xl font-bold text-white tracking-wide uppercase mb-2">Experience</h3>
+          <p class="text-slate-400 text-sm">Stay for the messy middle.</p>
+        </div>
+
+        <div class="bg-cardDark border border-borderDark rounded-2xl p-6">
+          <div class="font-mono text-xs text-cyanGlow mb-4">03</div>
+          <h3 class="text-2xl font-bold text-white tracking-wide uppercase mb-2">Evolve</h3>
+          <p class="text-slate-400 text-sm">Leave the page changed.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / THE WORLDS -->
+    <section id="worlds" class="mb-20 pt-4">
+      <p class="font-mono text-[11px] tracking-[0.22em] text-cyanGlow uppercase mb-3">
+        02 / The Worlds
+      </p>
+      <h2 class="text-3xl sm:text-4xl font-bold leading-tight mb-4">
+        <span class="text-white block">Five moods.</span>
+        <span class="text-cyanGlow block">One hungry pen.</span>
+      </h2>
+      <p class="text-slate-400 text-base leading-relaxed mb-8">
+        A small reel of themes I keep returning to — tap any card to step inside the full story.
+      </p>
+
+      <!-- Story Cards Container -->
+      <div id="storiesList" class="space-y-5"></div>
+    </section>
+
+    <!-- 03 / THE CRAFT -->
+    <section id="craft" class="mb-20 pt-4">
+      <p class="font-mono text-[11px] tracking-[0.22em] text-cyanGlow uppercase mb-3">
+        03 / The Craft
+      </p>
+      <h2 class="text-3xl sm:text-4xl font-bold leading-tight mb-4">
+        <span class="text-white block">Ideas are</span>
+        <span class="text-cyanGlow block">a skill too.</span>
+      </h2>
+      <p class="text-slate-400 text-base leading-relaxed mb-8">
+        The engineering brain keeps the structure sharp. The writer's heart keeps it alive.
+      </p>
+
+      <div class="divide-y divide-borderDark border-t border-b border-borderDark">
+        <div class="py-5 flex items-start justify-between gap-4">
+          <div class="flex gap-4">
+            <span class="font-mono text-xs text-cyanGlow pt-1">01</span>
+            <div>
+              <h3 class="text-lg font-semibold text-white">Story architecture</h3>
+              <p class="text-sm text-slate-400 mt-0.5">Finding the pulse before the plot.</p>
+            </div>
+          </div>
+          <span class="text-slate-500 text-sm">↗</span>
+        </div>
+
+        <div class="py-5 flex items-start justify-between gap-4">
+          <div class="flex gap-4">
+            <span class="font-mono text-xs text-cyanGlow pt-1">02</span>
+            <div>
+              <h3 class="text-lg font-semibold text-white">Character arcs</h3>
+              <p class="text-sm text-slate-400 mt-0.5">Giving every choice a consequence.</p>
+            </div>
+          </div>
+          <span class="text-slate-500 text-sm">↗</span>
+        </div>
+
+        <div class="py-5 flex items-start justify-between gap-4">
+          <div class="flex gap-4">
+            <span class="font-mono text-xs text-cyanGlow pt-1">03</span>
+            <div>
+              <h3 class="text-lg font-semibold text-white">Scene pacing</h3>
+              <p class="text-sm text-slate-400 mt-0.5">Knowing when silence says more.</p>
+            </div>
+          </div>
+          <span class="text-slate-500 text-sm">↗</span>
+        </div>
+
+        <div class="py-5 flex items-start justify-between gap-4">
+          <div class="flex gap-4">
+            <span class="font-mono text-xs text-cyanGlow pt-1">04</span>
+            <div>
+              <h3 class="text-lg font-semibold text-white">Technical logic</h3>
+              <p class="text-sm text-slate-400 mt-0.5">Where circuits meet cinematic thinking.</p>
+            </div>
+          </div>
+          <span class="text-slate-500 text-sm">↗</span>
+        </div>
+
+        <div class="py-5 flex items-start justify-between gap-4">
+          <div class="flex gap-4">
+            <span class="font-mono text-xs text-cyanGlow pt-1">05</span>
+            <div>
+              <h3 class="text-lg font-semibold text-white">Script formatting</h3>
+              <p class="text-sm text-slate-400 mt-0.5">Making the page play in your head.</p>
+            </div>
+          </div>
+          <span class="text-slate-500 text-sm">↗</span>
+        </div>
+
+        <div class="py-5 flex items-start justify-between gap-4">
+          <div class="flex gap-4">
+            <span class="font-mono text-xs text-cyanGlow pt-1">06</span>
+            <div>
+              <h3 class="text-lg font-semibold text-white">World building</h3>
+              <p class="text-sm text-slate-400 mt-0.5">Designing places people remember.</p>
+            </div>
+          </div>
+          <span class="text-slate-500 text-sm">↗</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT CARD -->
+    <section id="contact" class="mb-14">
+      <div class="bg-cardDark border border-borderDark rounded-3xl p-7 sm:p-9 shadow-2xl">
+        <div class="inline-flex items-center gap-2 border border-borderDark bg-[#0e1722] rounded-full px-3.5 py-1.5 mb-6">
+          <span class="w-2 h-2 rounded-full bg-cyanGlow animate-pulse"></span>
+          <span class="font-mono text-[10px] tracking-[0.2em] text-slate-300 uppercase">Now Writing</span>
+        </div>
+
+        <h2 class="text-3xl sm:text-4xl font-bold leading-tight mb-4">
+          <span class="text-white block">Got a story</span>
+          <span class="text-cyanGlow block">worth chasing?</span>
+        </h2>
+
+        <p class="text-slate-400 text-base leading-relaxed mb-8">
+          Send a signal. I am always up for a good premise, a strange idea, or a conversation that starts with “what if...”
+        </p>
+
+        <div class="mb-6">
+          <p class="font-mono text-[10px] tracking-[0.2em] text-slate-500 uppercase mb-2">Write To Me At</p>
+          <a href="mailto:charanbathuka1609@gmail.com" class="text-lg sm:text-xl font-bold text-white break-all hover:text-cyanGlow transition">
+            charanbathuka1609@gmail.com
+          </a>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mb-8">
+          <button id="copyEmailBtn" class="inline-flex items-center gap-2 border border-borderDark bg-[#0e1722] text-slate-200 font-mono text-xs font-medium tracking-wider uppercase px-5 py-3 rounded-full hover:border-cyanGlow/50 transition">
+            <span>❐</span> <span id="copyText">Copy Email</span>
+          </button>
+          <button id="openNoteModal" class="inline-flex items-center gap-2 bg-cyanGlow text-bgDark font-mono text-xs font-bold tracking-wider uppercase px-5 py-3 rounded-full hover:brightness-110 transition">
+            <span>✉</span> Send A Note
+          </button>
+        </div>
+
+        <div class="pt-5 border-t border-borderDark flex items-center justify-between">
+          <span class="font-mono text-[10px] tracking-[0.2em] text-slate-500 uppercase">Find The Signal</span>
+          <div class="flex items-center gap-4 font-mono text-xs text-slate-400">
+            <a href="mailto:charanbathuka1609@gmail.com" class="hover:text-cyanGlow transition">@</a>
+            <a href="#contact" class="hover:text-cyanGlow transition">in</a>
+            <a href="#contact" class="hover:text-cyanGlow transition">gh</a>
+            <a href="#contact" class="hover:text-cyanGlow transition">ig</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="text-center font-mono text-[10px] tracking-[0.22em] text-slate-500 uppercase space-y-2">
+      <p>© 2025 Ram Charan</p>
+      <p>Explore — Experience — Evolve</p>
+      <p class="text-slate-600">Made With Hunger</p>
+    </footer>
+
+  </main>
+
+  <!-- FULL STORY READER MODAL -->
+  <div id="sceneModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-[#0a1017] border border-cyanGlow/30 rounded-3xl max-w-xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      
+      <!-- Modal Top Header -->
+      <div class="px-6 py-4 border-b border-borderDark flex items-center justify-between bg-[#0d151f]">
+        <div class="flex items-center gap-3">
+          <span id="modalTag" class="font-mono text-xs font-bold text-cyanGlow uppercase tracking-widest">01 / Drama</span>
+          <span class="text-slate-600">•</span>
+          <span id="modalReadTime" class="font-mono text-[11px] text-slate-400">2 MIN READ</span>
+        </div>
+        <button id="closeSceneModal" class="w-8 h-8 rounded-full border border-borderDark flex items-center justify-center text-slate-400 hover:text-white hover:border-cyanGlow/50 transition font-mono text-xs">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Story Body -->
+      <div class="p-6 sm:p-8 overflow-y-auto story-scroll space-y-5">
+        <div>
+          <h3 id="modalTitle" class="text-2xl sm:text-3xl font-bold text-white mb-2">The Last Frequency</h3>
+          <p id="modalLogline" class="text-sm italic text-cyanGlow/90 leading-relaxed mb-4"></p>
+          <div class="inline-block bg-bgDark border border-borderDark rounded-lg px-3 py-1.5 font-mono text-[11px] text-slate-400 uppercase tracking-wider">
+            <span id="modalSlug">INT. ECE LAB — 02:13 AM</span>
+          </div>
+        </div>
+
+        <div id="modalStoryBody" class="space-y-4 text-slate-200 text-sm sm:text-base leading-relaxed pt-2"></div>
+      </div>
+
+      <!-- Modal Footer Navigation -->
+      <div class="px-6 py-4 border-t border-borderDark bg-[#0d151f] flex items-center justify-between">
+        <button id="prevStoryBtn" class="font-mono text-xs text-slate-400 hover:text-cyanGlow uppercase tracking-wider transition">
+          ← Prev Story
+        </button>
+        <span id="modalCounter" class="font-mono text-[11px] text-slate-500">1 / 5</span>
+        <button id="nextStoryBtn" class="font-mono text-xs text-cyanGlow hover:underline uppercase tracking-wider font-semibold transition">
+          Next Story →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEND A NOTE MODAL -->
+  <div id="noteModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#0b1219] border border-borderDark rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <span class="font-mono text-xs text-cyanGlow uppercase tracking-widest">Transmit Signal</span>
+        <button id="closeNoteModal" class="text-slate-400 hover:text-white font-mono text-sm">✕</button>
+      </div>
+      <form id="noteForm" class="space-y-4">
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1">Your Name</label>
+          <input type="text" required placeholder="Alex" class="w-full bg-bgDark border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyanGlow" />
+        </div>
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1">Premise / Message</label>
+          <textarea rows="3" required placeholder="What if..." class="w-full bg-bgDark border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyanGlow"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-cyanGlow text-bgDark font-mono text-xs font-bold uppercase tracking-wider py-3 rounded-full hover:brightness-110 transition">
+          Open In Email Client →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const stories = [
+      {
+        num: "01",
+        genre: "Drama",
+        readTime: "2 MIN READ",
+        title: "The Last Frequency",
+        logline: "A student finds a forgotten voice inside the noise of a city that stopped listening.",
+        slug: "INT. ECE LAB — 02:13 AM",
+        gradient: "card-gradient-1",
+        icon: "((•))",
+        paragraphs: [
+          { type: "narrative", text: "At 2:13 AM, the third-floor Electronics Lab belonged only to Arjun, a half-cold cup of chai, and the stubborn hum of an analog receiver he was supposed to dismantle for parts." },
+          { type: "narrative", text: "Outside, Hyderabad was drowned in neon traffic and endless notifications—a city speaking a million words a second, yet nobody pausing long enough to hear. Arjun twisted the brass tuning dial past the commercial FM bands, sliding down into the dead low-frequency spectrum where only static lived." },
+          { type: "dialogue", speaker: "VOICE (V.O.)", text: "“If you’re tuning in between rainstorms... welcome back to Band 87.4. I’m still playing records for whoever forgot how to rush.”" },
+          { type: "narrative", text: "Arjun froze. He checked the antenna—it was just a bent copper wire clipped to a window grill. Every night for a week, at exactly 2:13 AM, the old man’s voice returned. He didn’t read news or ads. He read unsent letters, played dusty vinyl, and talked about a daughter who had moved across an ocean." },
+          { type: "narrative", text: "On the seventh night, the frequency broadcast only silence—followed by the soft click of a studio mic turning off forever. Curious, Arjun triangulated the weak signal to a crumbling fourth-floor apartment two streets away." },
+          { type: "narrative", text: "When he knocked, a neighbor told him the retired radio engineer inside had passed away peacefully that afternoon. Beside the old man’s transmitter, Arjun found a handwritten note taped to the dial: ‘To whichever student finally listened—the mic is yours now. Keep the city human.’" }
+        ]
+      },
+      {
+        num: "02",
+        genre: "Romance",
+        readTime: "2 MIN READ",
+        title: "Before The Credits",
+        logline: "Two people meet in the pause between a goodbye and the story they were meant to tell.",
+        slug: "EXT. RAIN-SOAKED BUS STOP — EVENING",
+        gradient: "card-gradient-2",
+        icon: "✦",
+        paragraphs: [
+          { type: "narrative", text: "Kabir had a rule: he always walked out of movie theaters ten minutes before the ending. If he never saw the final scene, nobody had to say goodbye, and every story stayed undefeated in his head." },
+          { type: "narrative", text: "Then came a Tuesday monsoon evening at Platform 4. He was holding a one-way train ticket to Bengaluru, staring at a soggy paperback, when Meera stepped under the tin shelter shaking water off a yellow umbrella." },
+          { type: "dialogue", speaker: "MEERA", text: "“You’re reading page 214. There are only twelve pages left. Why did you close it?”" },
+          { type: "dialogue", speaker: "KABIR", text: "“Because right now, the characters still have a chance. Why ruin a good middle with a realistic ending?”" },
+          { type: "narrative", text: "For forty-two minutes, while delayed trains thundered past without stopping, they traded half-finished stories, favorite songs, and the quiet confession that both of them were terrified of starting over in a new city." },
+          { type: "narrative", text: "When the final boarding whistle blew, Kabir stepped onto the train—and paused at the doorway. For the first time in his life, he didn't walk away early. He leaned out into the rain, handed her the paperback with his number written on page 226, and smiled: ‘Tell me how this one ends.’”" }
+        ]
+      },
+      {
+        num: "03",
+        genre: "Thriller",
+        readTime: "2 MIN READ",
+        title: "Dead Air",
+        logline: "Every call has a caller. This one has been waiting on the line for twenty years.",
+        slug: "INT. CAMPUS RADIO BOOTH — NIGHT",
+        gradient: "card-gradient-1",
+        icon: "▤",
+        paragraphs: [
+          { type: "narrative", text: "Dev hosted the midnight campus podcast from the basement studio of the old auditorium—a room built in 2004 that still had a heavy rotary landline bolted to the concrete wall." },
+          { type: "narrative", text: "Mid-sentence, his digital audio interface flatlined. The ‘ON AIR’ bulb turned a deep, unnatural crimson. Then, the rotary phone—whose copper line had been severed during renovations a decade ago—began to ring." },
+          { type: "narrative", text: "Dev lifted the heavy receiver. Cold air seemed to leak out of the earpiece." },
+          { type: "dialogue", speaker: "CALLER", text: "“Don’t hang up. Are the doors to Basement Block B still locked from the outside?”" },
+          { type: "narrative", text: "The voice belonged to a panicked college freshman. In the background, Dev could hear the exact same rain hitting the high basement vents—and the faint, unmistakable sound of his own footsteps echoing down the corridor outside." },
+          { type: "narrative", text: "Dev turned slowly toward the studio’s reinforced glass window. Scratch marks—freshly carved into the dust on the other side—spelled out four words: ‘IT’S OCTOBER 14, 2006. OPEN IT.’”" }
+        ]
+      },
+      {
+        num: "04",
+        genre: "Comedy",
+        readTime: "2 MIN READ",
+        title: "Ctrl + Alt + Chaos",
+        logline: "An engineering project, three friends, and one presentation that refuses to compile.",
+        slug: "INT. PROJECT LAB — 08:57 AM",
+        gradient: "card-gradient-2",
+        icon: "⌘",
+        paragraphs: [
+          { type: "narrative", text: "Six months of B.Tech ECE came down to three minutes in front of the external examiner—and at 8:57 AM, Rohan, Sid, and Karthik’s ‘Smart Autonomous Fire-Safety Drone’ was refusing to lift off the table." },
+          { type: "dialogue", speaker: "KARTHIK", text: "“Why is the status LED blinking purple? Purple isn’t even in my code!”" },
+          { type: "dialogue", speaker: "SID", text: "“Relax, I hot-glued the gyroscope ten minutes ago. Just don’t breathe near it.”" },
+          { type: "narrative", text: "The external professor walked up, clipboard in hand, adjusting his glasses. Rohan hit ‘RUN’ with the confidence of a TED Talk speaker. Instantly, the drone’s propellers spun at 10,000 RPM—upside down—sucking the professor’s evaluation sheet straight into the blades and turning it into confetti." },
+          { type: "narrative", text: "Dead silence filled the lab. Then, a tiny wisp of white smoke curled up from the breadboard. Without blinking, Rohan gestured smoothly toward the smoking circuit." },
+          { type: "dialogue", speaker: "ROHAN", text: "“And as you can see, Sir, our self-destruct privacy protocol works with zero latency.”" },
+          { type: "narrative", text: "The professor stared at his shredded clipboard, stared at the smoking breadboard, and slowly wrote down a 9/10—whispering, ‘Never build anything with wings again.’”" }
+        ]
+      },
+      {
+        num: "05",
+        genre: "Experimental",
+        readTime: "2 MIN READ",
+        title: "A Scene About Nothing",
+        logline: "A room, a blinking cursor, and the strange courage required to begin again.",
+        slug: "INT. WHITE SPACE — TIMELESS",
+        gradient: "card-gradient-1",
+        icon: "✎",
+        paragraphs: [
+          { type: "narrative", text: "FADE IN. No explosions. No villain monologue. Just a single vertical black line blinking on an empty white screen: once every 0.8 seconds, like a heartbeat waiting for permission to run." },
+          { type: "narrative", text: "Across from the screen sits a Writer who has deleted four opening paragraphs since midnight. Every idea feels too small; every blank inch of the page feels like an accusation." },
+          { type: "dialogue", speaker: "THE CURSOR", text: "“You’re waiting for the masterpiece before you type the first word. That’s not how circuits—or stories—work.”" },
+          { type: "narrative", text: "The Writer rests two fingers on the keys. A single imperfect sentence appears. It isn’t genius. It isn’t finished. It’s just honest." },
+          { type: "narrative", text: "And suddenly, the white void isn’t empty anymore—it has gravity, a pulse, and a direction. Because the hardest scene in any life is never the climax. It’s Line One. FADE OUT." }
+        ]
+      }
+    ];
+
+    let currentStoryIndex = 0;
+
+    // Render Story Cards
+    const storiesList = document.getElementById("storiesList");
+    stories.forEach((story, idx) => {
+      const card = document.createElement("div");
+      card.onclick = () => openStory(idx);
+      card.className = `${story.gradient} border border-borderDark rounded-3xl p-6 sm:p-7 transition duration-300 hover:border-cyanGlow/50 hover:-translate-y-0.5 cursor-pointer group`;
+      card.innerHTML = `
+        <div class="flex items-center justify-between mb-5">
+          <span class="font-mono text-xs text-cyanGlow tracking-wider">${story.num} / ${story.genre}</span>
+          <span class="w-9 h-9 rounded-xl border border-borderDark bg-bgDark/60 flex items-center justify-center font-mono text-xs text-cyanGlow group-hover:border-cyanGlow/40 transition">${story.icon}</span>
+        </div>
+        <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-cyanGlow transition">${story.title}</h3>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-7">${story.logline}</p>
+        <div class="pt-4 border-t border-borderDark/80 flex items-center justify-between gap-2">
+          <span class="font-mono text-[10px] tracking-[0.15em] text-slate-400 uppercase">${story.slug}</span>
+          <span class="font-mono text-[11px] font-semibold tracking-wider text-cyanGlow uppercase whitespace-nowrap group-hover:underline">
+            Read Story ↗
+          </span>
+        </div>
+      `;
+      storiesList.appendChild(card);
+    });
+
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    menuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+    document.querySelectorAll(".menu-link").forEach(link => {
+      link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    });
+
+    // Copy Email
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    const copyText = document.getElementById("copyText");
+    copyEmailBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText("charanbathuka1609@gmail.com");
+      copyText.textContent = "Copied!";
+      setTimeout(() => (copyText.textContent = "Copy Email"), 2000);
+    });
+
+    // Full Story Reader Modal Logic
+    const sceneModal = document.getElementById("sceneModal");
+    const modalStoryBody = document.getElementById("modalStoryBody");
+
+    window.openStory = (idx) => {
+      currentStoryIndex = idx;
+      const s = stories[idx];
+      document.getElementById("modalTag").textContent = `${s.num} / ${s.genre}`;
+      document.getElementById("modalReadTime").textContent = s.readTime;
+      document.getElementById("modalTitle").textContent = s.title;
+      document.getElementById("modalLogline").textContent = `“${s.logline}”`;
+      document.getElementById("modalSlug").textContent = s.slug;
+      document.getElementById("modalCounter").textContent = `${idx + 1} / ${stories.length}`;
+
+      modalStoryBody.innerHTML = s.paragraphs.map(block => {
+        if (block.type === "dialogue") {
+          return `
+            <div class="bg-[#0d1620] border-l-2 border-cyanGlow pl-4 py-2.5 pr-3 rounded-r-xl my-3">
+              <div class="font-mono text-[10px] font-bold tracking-widest text-cyanGlow uppercase mb-1">${block.speaker}</div>
+              <p class="font-mono text-xs sm:text-sm text-white leading-relaxed">${block.text}</p>
+            </div>
+          `;
+        }
+        return `<p class="text-slate-300 leading-relaxed">${block.text}</p>`;
+      }).join("");
+
+      modalStoryBody.scrollTop = 0;
+      sceneModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    };
+
+    const closeModal = () => {
+      sceneModal.classList.add("hidden");
+      document.body.style.overflow = "";
+    };
+
+    document.getElementById("closeSceneModal").addEventListener("click", closeModal);
+    sceneModal.addEventListener("click", (e) => {
+      if (e.target === sceneModal) closeModal();
+    });
+
+    document.getElementById("prevStoryBtn").addEventListener("click", () => {
+      const prev = (currentStoryIndex - 1 + stories.length) % stories.length;
+      openStory(prev);
+    });
+
+    document.getElementById("nextStoryBtn").addEventListener("click", () => {
+      const next = (currentStoryIndex + 1) % stories.length;
+      openStory(next);
+    });
+
+    // Note Modal
+    const noteModal = document.getElementById("noteModal");
+    document.getElementById("openNoteModal").addEventListener("click", () => noteModal.classList.remove("hidden"));
+    document.getElementById("closeNoteModal").addEventListener("click", () => noteModal.classList.add("hidden"));
+    document.getElementById("noteForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = e.target.querySelector("input").value;
+      const msg = e.target.querySelector("textarea").value;
+      window.location.href = `mailto:charanbathuka1609@gmail.com?subject=Story Note from ${encodeURIComponent(name)}&body=${encodeURIComponent(msg)}`;
+      noteModal.classList.add("hidden");
+    });
+  </script>
+</body>
+</html>
