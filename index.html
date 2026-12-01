@@ -21,6 +21,7 @@
             cardDark: '#0a1017',
             borderDark: '#16222f',
             cyanGlow: '#4ce8f4',
+            amberAccent: '#f59e0b',
           }
         }
       }
@@ -41,7 +42,9 @@
     .card-gradient-2 {
       background: linear-gradient(145deg, rgba(20, 48, 58, 0.4) 0%, rgba(10, 16, 23, 0.95) 60%);
     }
-    /* Custom subtle scrollbar inside story reader */
+    .case-gradient {
+      background: linear-gradient(145deg, rgba(18, 28, 42, 0.85) 0%, rgba(10, 16, 23, 0.98) 70%);
+    }
     .story-scroll::-webkit-scrollbar {
       width: 5px;
     }
@@ -79,8 +82,9 @@
       <div class="flex flex-col space-y-3 font-mono text-xs tracking-widest uppercase text-slate-300">
         <a href="#why" class="menu-link hover:text-cyanGlow py-1">01 / The Why</a>
         <a href="#worlds" class="menu-link hover:text-cyanGlow py-1">02 / The Worlds</a>
-        <a href="#craft" class="menu-link hover:text-cyanGlow py-1">03 / The Craft</a>
-        <a href="#contact" class="menu-link hover:text-cyanGlow py-1">04 / Contact</a>
+        <a href="#casestudies" class="menu-link hover:text-cyanGlow py-1">03 / Production Case Studies</a>
+        <a href="#craft" class="menu-link hover:text-cyanGlow py-1">04 / The Craft</a>
+        <a href="#contact" class="menu-link hover:text-cyanGlow py-1">05 / Contact</a>
       </div>
     </div>
   </header>
@@ -111,18 +115,18 @@
 
       <!-- CTA Buttons -->
       <div class="flex flex-wrap gap-3 mb-12">
-        <a href="#worlds" class="inline-flex items-center gap-2 bg-cyanGlow text-bgDark font-mono text-xs font-bold tracking-wider uppercase px-6 py-3.5 rounded-full hover:brightness-110 transition">
-          Explore The Work <span>→</span>
+        <a href="#casestudies" class="inline-flex items-center gap-2 bg-cyanGlow text-bgDark font-mono text-xs font-bold tracking-wider uppercase px-6 py-3.5 rounded-full hover:brightness-110 transition">
+          Read Case Studies <span>→</span>
         </a>
         <a href="#contact" class="inline-flex items-center gap-2 border border-borderDark bg-cardDark/60 text-slate-200 font-mono text-xs font-medium tracking-wider uppercase px-6 py-3.5 rounded-full hover:border-cyanGlow/50 transition">
           Get In Touch <span>↘</span>
         </a>
       </div>
 
-      <!-- Quote Box -->
+      <!-- Upgraded Catchy Quote Box -->
       <div class="border-l-2 border-cyanGlow pl-4 py-1">
         <p class="font-mono text-xs tracking-[0.16em] text-slate-300 uppercase leading-relaxed">
-          “Hunger is what there with me with skills!!!”
+          “Circuits run on voltage. Stories run on hunger.”
         </p>
       </div>
     </section>
@@ -147,18 +151,18 @@
       </div>
 
       <!-- Mini Stats Row -->
-      <div class="grid grid-cols-2 gap-6 border-t border-b border-borderDark py-6 mb-8">
+      <div class="grid grid-cols-3 gap-4 border-t border-b border-borderDark py-6 mb-8">
         <div>
           <div class="text-2xl font-bold text-white mb-1">B.Tech</div>
-          <div class="font-mono text-[10px] tracking-[0.18em] text-slate-400 uppercase">ECE / In Progress</div>
+          <div class="font-mono text-[10px] tracking-[0.16em] text-slate-400 uppercase">ECE / In Progress</div>
         </div>
         <div>
           <div class="text-2xl font-bold text-cyanGlow mb-1">05</div>
-          <div class="font-mono text-[10px] tracking-[0.18em] text-slate-400 uppercase">Story Worlds</div>
+          <div class="font-mono text-[10px] tracking-[0.16em] text-slate-400 uppercase">Story Worlds</div>
         </div>
-        <div class="col-span-2 pt-2">
-          <div class="text-3xl font-bold text-cyanGlow leading-none mb-1">∞</div>
-          <div class="font-mono text-[10px] tracking-[0.18em] text-slate-400 uppercase">Curiosity Mode</div>
+        <div>
+          <div class="text-2xl font-bold text-cyanGlow mb-1">04</div>
+          <div class="font-mono text-[10px] tracking-[0.16em] text-slate-400 uppercase">Case Scripts</div>
         </div>
       </div>
 
@@ -194,17 +198,36 @@
         <span class="text-cyanGlow block">One hungry pen.</span>
       </h2>
       <p class="text-slate-400 text-base leading-relaxed mb-8">
-        A small reel of themes I keep returning to — tap any card to step inside the full story.
+        A small reel of narrative themes I keep returning to — tap any card to step inside the full story.
       </p>
 
       <!-- Story Cards Container -->
       <div id="storiesList" class="space-y-5"></div>
     </section>
 
-    <!-- 03 / THE CRAFT -->
+    <!-- 03 / FOR PRODUCTION READY CASE STUDIES :: -->
+    <section id="casestudies" class="mb-20 pt-4">
+      <div class="inline-flex items-center gap-2 border border-cyanGlow/30 bg-cyanGlow/5 rounded-full px-3.5 py-1 mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-cyanGlow"></span>
+        <span class="font-mono text-[10px] tracking-[0.2em] text-cyanGlow uppercase">Creator & Documentary Spec</span>
+      </div>
+
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white uppercase leading-snug mb-4">
+        FOR PRODUCTION READY CASE STUDIES <span class="text-cyanGlow">::</span>
+      </h2>
+
+      <p class="text-slate-400 text-base leading-relaxed mb-8">
+        Full-length, retention-engineered business & tech documentary scripts—complete with visual cues, unit economics breakdowns, and voiceover pacing. Tap any script to read the full production draft.
+      </p>
+
+      <!-- Case Study Cards Container -->
+      <div id="caseStudiesList" class="space-y-5"></div>
+    </section>
+
+    <!-- 04 / THE CRAFT -->
     <section id="craft" class="mb-20 pt-4">
       <p class="font-mono text-[11px] tracking-[0.22em] text-cyanGlow uppercase mb-3">
-        03 / The Craft
+        04 / The Craft
       </p>
       <h2 class="text-3xl sm:text-4xl font-bold leading-tight mb-4">
         <span class="text-white block">Ideas are</span>
@@ -230,8 +253,8 @@
           <div class="flex gap-4">
             <span class="font-mono text-xs text-cyanGlow pt-1">02</span>
             <div>
-              <h3 class="text-lg font-semibold text-white">Character arcs</h3>
-              <p class="text-sm text-slate-400 mt-0.5">Giving every choice a consequence.</p>
+              <h3 class="text-lg font-semibold text-white">Business & Tech Breakdowns</h3>
+              <p class="text-sm text-slate-400 mt-0.5">Turning dense balance sheets and silicon into bingeable scripts.</p>
             </div>
           </div>
           <span class="text-slate-500 text-sm">↗</span>
@@ -288,7 +311,7 @@
       <div class="bg-cardDark border border-borderDark rounded-3xl p-7 sm:p-9 shadow-2xl">
         <div class="inline-flex items-center gap-2 border border-borderDark bg-[#0e1722] rounded-full px-3.5 py-1.5 mb-6">
           <span class="w-2 h-2 rounded-full bg-cyanGlow animate-pulse"></span>
-          <span class="font-mono text-[10px] tracking-[0.2em] text-slate-300 uppercase">Now Writing</span>
+          <span class="font-mono text-[10px] tracking-[0.2em] text-slate-300 uppercase">Open For Commissions & Collabs</span>
         </div>
 
         <h2 class="text-3xl sm:text-4xl font-bold leading-tight mb-4">
@@ -297,14 +320,32 @@
         </h2>
 
         <p class="text-slate-400 text-base leading-relaxed mb-8">
-          Send a signal. I am always up for a good premise, a strange idea, or a conversation that starts with “what if...”
+          Need a high-retention YouTube video essay, a brand documentary, or an original screenplay? Send a signal.
         </p>
 
-        <div class="mb-6">
-          <p class="font-mono text-[10px] tracking-[0.2em] text-slate-500 uppercase mb-2">Write To Me At</p>
-          <a href="mailto:charanbathuka1609@gmail.com" class="text-lg sm:text-xl font-bold text-white break-all hover:text-cyanGlow transition">
-            charanbathuka1609@gmail.com
-          </a>
+        <!-- Direct Contact Info -->
+        <div class="space-y-4 mb-6">
+          <div>
+            <p class="font-mono text-[10px] tracking-[0.2em] text-slate-500 uppercase mb-1">Write To Me At</p>
+            <a href="mailto:charanbathuka1609@gmail.com" class="text-base sm:text-lg font-bold text-white break-all hover:text-cyanGlow transition">
+              charanbathuka1609@gmail.com
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div>
+              <p class="font-mono text-[10px] tracking-[0.2em] text-slate-500 uppercase mb-1">Direct / WhatsApp</p>
+              <a href="tel:+919014155749" class="font-mono text-sm font-semibold text-slate-200 hover:text-cyanGlow transition">
+                +91 90141 55749
+              </a>
+            </div>
+            <div>
+              <p class="font-mono text-[10px] tracking-[0.2em] text-slate-500 uppercase mb-1">Instagram</p>
+              <a href="https://www.instagram.com/ramcharanbathuka_16" target="_blank" rel="noopener noreferrer" class="font-mono text-sm font-semibold text-cyanGlow hover:underline transition">
+                @ramcharanbathuka_16 ↗
+              </a>
+            </div>
+          </div>
         </div>
 
         <div class="flex flex-wrap gap-3 mb-8">
@@ -319,10 +360,10 @@
         <div class="pt-5 border-t border-borderDark flex items-center justify-between">
           <span class="font-mono text-[10px] tracking-[0.2em] text-slate-500 uppercase">Find The Signal</span>
           <div class="flex items-center gap-4 font-mono text-xs text-slate-400">
-            <a href="mailto:charanbathuka1609@gmail.com" class="hover:text-cyanGlow transition">@</a>
-            <a href="#contact" class="hover:text-cyanGlow transition">in</a>
-            <a href="#contact" class="hover:text-cyanGlow transition">gh</a>
-            <a href="#contact" class="hover:text-cyanGlow transition">ig</a>
+            <a href="mailto:charanbathuka1609@gmail.com" title="Email" class="hover:text-cyanGlow transition">@</a>
+            <a href="https://www.instagram.com/ramcharanbathuka_16" target="_blank" rel="noopener noreferrer" title="Instagram" class="hover:text-cyanGlow transition">ig</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" title="LinkedIn" class="hover:text-cyanGlow transition">in</a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" title="GitHub" class="hover:text-cyanGlow transition">gh</a>
           </div>
         </div>
       </div>
@@ -330,16 +371,16 @@
 
     <!-- FOOTER -->
     <footer class="text-center font-mono text-[10px] tracking-[0.22em] text-slate-500 uppercase space-y-2">
-      <p>© 2025 Ram Charan</p>
+      <p>© 2026 Ram Charan</p>
       <p>Explore — Experience — Evolve</p>
-      <p class="text-slate-600">Made With Hunger</p>
+      <p class="text-slate-600">Circuits Run On Voltage • Stories Run On Hunger</p>
     </footer>
 
   </main>
 
-  <!-- FULL STORY READER MODAL -->
+  <!-- UNIVERSAL SCRIPT & CASE STUDY READER MODAL -->
   <div id="sceneModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-[#0a1017] border border-cyanGlow/30 rounded-3xl max-w-xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+    <div class="bg-[#0a1017] border border-cyanGlow/30 rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
       
       <!-- Modal Top Header -->
       <div class="px-6 py-4 border-b border-borderDark flex items-center justify-between bg-[#0d151f]">
@@ -354,12 +395,12 @@
       </div>
 
       <!-- Modal Scrollable Story Body -->
-      <div class="p-6 sm:p-8 overflow-y-auto story-scroll space-y-5">
+      <div id="modalScrollContainer" class="p-6 sm:p-8 overflow-y-auto story-scroll space-y-5">
         <div>
-          <h3 id="modalTitle" class="text-2xl sm:text-3xl font-bold text-white mb-2">The Last Frequency</h3>
+          <h3 id="modalTitle" class="text-2xl sm:text-3xl font-bold text-white mb-2">Title</h3>
           <p id="modalLogline" class="text-sm italic text-cyanGlow/90 leading-relaxed mb-4"></p>
           <div class="inline-block bg-bgDark border border-borderDark rounded-lg px-3 py-1.5 font-mono text-[11px] text-slate-400 uppercase tracking-wider">
-            <span id="modalSlug">INT. ECE LAB — 02:13 AM</span>
+            <span id="modalSlug">INT. LOCATION — TIME</span>
           </div>
         </div>
 
@@ -369,11 +410,11 @@
       <!-- Modal Footer Navigation -->
       <div class="px-6 py-4 border-t border-borderDark bg-[#0d151f] flex items-center justify-between">
         <button id="prevStoryBtn" class="font-mono text-xs text-slate-400 hover:text-cyanGlow uppercase tracking-wider transition">
-          ← Prev Story
+          ← Prev Script
         </button>
         <span id="modalCounter" class="font-mono text-[11px] text-slate-500">1 / 5</span>
         <button id="nextStoryBtn" class="font-mono text-xs text-cyanGlow hover:underline uppercase tracking-wider font-semibold transition">
-          Next Story →
+          Next Script →
         </button>
       </div>
     </div>
@@ -392,8 +433,17 @@
           <input type="text" required placeholder="Alex" class="w-full bg-bgDark border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyanGlow" />
         </div>
         <div>
-          <label class="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1">Premise / Message</label>
-          <textarea rows="3" required placeholder="What if..." class="w-full bg-bgDark border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyanGlow"></textarea>
+          <label class="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1">Project Type</label>
+          <select id="projectType" class="w-full bg-bgDark border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyanGlow">
+            <option value="YouTube Business / Tech Case Study">YouTube Business / Tech Case Study</option>
+            <option value="Short Film / Screenplay">Short Film / Screenplay</option>
+            <option value="Brand Documentary / Ad Script">Brand Documentary / Ad Script</option>
+            <option value="Creative Collaboration">Creative Collaboration</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1">Premise / Brief</label>
+          <textarea rows="3" required placeholder="Tell me about the video, runtime, or idea..." class="w-full bg-bgDark border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyanGlow"></textarea>
         </div>
         <button type="submit" class="w-full bg-cyanGlow text-bgDark font-mono text-xs font-bold uppercase tracking-wider py-3 rounded-full hover:brightness-110 transition">
           Open In Email Client →
@@ -403,6 +453,9 @@
   </div>
 
   <script>
+    // ==========================================
+    // 1. NARRATIVE STORY WORLDS DATA
+    // ==========================================
     const stories = [
       {
         num: "01",
@@ -496,13 +549,134 @@
       }
     ];
 
-    let currentStoryIndex = 0;
+    // ==========================================
+    // 2. PRODUCTION-READY CASE STUDY SCRIPTS DATA
+    // ==========================================
+    const caseStudies = [
+      {
+        num: "CS-01",
+        genre: "AI & Deep Tech",
+        readTime: "5 MIN SCRIPT • ~12 MIN VIDEO",
+        title: "The Silicon Stack: How Google Built AI, Lost the Spotlight, and Weaponized Vertical Integration",
+        logline: "From Google Brain’s 2017 Transformer breakthrough to custom TPUs, subsea cables, and Gemini—why Google owns the entire AI assembly line.",
+        slug: "FORMAT: YOUTUBE DOCUMENTARY / VIDEO ESSAY",
+        paragraphs: [
+          { type: "cue", label: "00:00 — THE HOOK [VISUAL: Split screen — 2017 NeurIPS paper PDF vs. ChatGPT’s 100M user spike]" },
+          { type: "narrative", text: "In June 2017, eight researchers inside Google published a 15-page paper titled ‘Attention Is All You Need.’ Look closely at the ‘T’ in ChatGPT—it stands for Transformer. Google literally invented the architecture that sparked the AI revolution. Yet five years later, when OpenAI launched ChatGPT, Wall Street declared Google dead." },
+          { type: "narrative", text: "That narrative missed one massive engineering reality: while everyone else was renting cloud servers to run AI models, Google was the only company on Earth building the entire stack from raw silicon to 4 billion daily users." },
 
-    // Render Story Cards
+          { type: "cue", label: "02:15 — ACT I: THE RESEARCH LAB ERA (GOOGLE BRAIN & DEEPMIND)" },
+          { type: "narrative", text: "To understand Google’s AI dominance, rewind to 2011. Inside Google X, Andrew Ng and Jeff Dean wired together 16,000 CPU cores to watch YouTube thumbnails—and taught a neural network to recognize cats without ever being told what a cat was. Three years later, Google acquired DeepMind in London for $500 million." },
+          { type: "dialogue", speaker: "NARRATOR (V.O.)", text: "“In 2016, when DeepMind’s AlphaGo defeated world champion Lee Sedol in Move 37, it wasn’t just a board game victory. It proved reinforcement learning could discover strategies human intuition had missed for 2,500 years.”" },
+          { type: "narrative", text: "Then came 2017. Before Transformers, AI read sentences word-by-word using Recurrent Neural Networks—slow, sequential, and forgetful. Google’s Transformer introduced ‘Self-Attention,’ allowing models to process entire paragraphs simultaneously. Every frontier LLM today—GPT, Claude, Llama, Gemini—runs on Google’s blueprint." },
+
+          { type: "cue", label: "05:40 — ACT II: WHY GOOGLE HESITATED (THE INNOVATOR'S DILEMMA)" },
+          { type: "narrative", text: "If Google owned the talent and the architecture, why didn’t they release ChatGPT first? Economics. In 2022, Google Search generated over $160 billion a year at roughly 80%+ gross margins. A traditional keyword search cost fractions of a cent in compute. A generative AI query cost nearly 10x more—and hallucinated facts. Launching an unpolished chatbot risked cannibalizing their own golden goose." },
+
+          { type: "cue", label: "08:10 — ACT III: THE VERTICAL INTEGRATION MOAT" },
+          { type: "narrative", text: "When Google finally hit the red alert, they didn’t just train a model—they activated a four-layer vertical monopoly no startup can replicate:" },
+          { type: "dialogue", speaker: "LAYER 1 — CUSTOM SILICON (TPUs)", text: "“While rivals waited in line paying NVIDIA $30,000+ per H100 GPU, Google had already been designing its own Tensor Processing Units since 2015. With Trillium (TPU v5p/v6), Google trains Gemini on proprietary chips without paying the ‘NVIDIA Tax.’”" },
+          { type: "dialogue", speaker: "LAYER 2 — INFRASTRUCTURE & ENERGY", text: "“Google owns private subsea fiber-optic cables crossing the Atlantic and Pacific, hyperscale data centers, and custom optical circuit switches—controlling the cost per FLOP at the hardware physics level.”" },
+          { type: "dialogue", speaker: "LAYER 3 & 4 — FRONTIER MODELS + 4B USER DISTRIBUTION", text: "“DeepMind and Google Brain merged into Google DeepMind to build Gemini—and instead of begging users to download a new app, Google injected AI Overviews directly into Search, Android, YouTube, Gmail, and Workspace overnight.”" },
+
+          { type: "cue", label: "11:20 — THE OUTRO / TAKEAWAY" },
+          { type: "narrative", text: "Startups win the first sprint by moving fast. Vertically integrated giants win the marathon by owning the stadium, the power grid, and the ticket booth. Google didn’t lose the AI race—it simply turned AI from a standalone product into invisible infrastructure." }
+        ]
+      },
+      {
+        num: "CS-02",
+        genre: "Quick Commerce & Unit Economics",
+        readTime: "6 MIN SCRIPT • ~14 MIN VIDEO",
+        title: "The 10-Minute Trap: Inside Quick Commerce Fixed Costs & Why Zepto Is Still Burning Cash",
+        logline: "A forensic breakdown of dark store economics, Blinkit & Swiggy Instamart’s numbers, and the brutal math behind 10-minute delivery.",
+        slug: "FORMAT: BUSINESS CASE STUDY / EXPLAINER",
+        paragraphs: [
+          { type: "cue", label: "00:00 — THE HOOK [VISUAL: Stopwatch counting down 10:00 while a delivery rider speeds through traffic]" },
+          { type: "narrative", text: "In 2021, every logistics veteran in India said 10-minute grocery delivery was financial suicide. Amazon took 24 hours. BigBasket took a day. Yet today, Blinkit, Swiggy Instamart, and Zepto deliver everything from coriander to iPhones before your tea finishes boiling—and Zepto crossed a $5 billion valuation." },
+          { type: "narrative", text: "So if consumers are hooked and order volumes are exploding, why is Zepto still posting over ₹1,200 crore in annual losses? The answer lies in a ruthless tug-of-war between fixed dark-store costs and razor-thin basket margins." },
+
+          { type: "cue", label: "02:30 — ACT I: HOW THE DARK STORE ENGINE ACTUALLY WORKS" },
+          { type: "narrative", text: "Quick commerce doesn’t deliver from supermarkets—it runs on ‘Dark Stores’: 2,500 to 3,500 sq. ft. mini-warehouses tucked inside dense residential neighborhoods, each covering a strict 2-to-3-kilometer radius." },
+          { type: "narrative", text: "Here is the clockwork: 60 seconds to pick and pack items using aisle heat-maps, 1 minute for dispatch, and 7 minutes on the road. Because the radius is tiny, one rider can complete 2.5 to 3 deliveries per hour instead of 1.2 in traditional e-commerce." },
+
+          { type: "cue", label: "05:10 — ACT II: THE FIXED COST WALL (THE REAL MATH)" },
+          { type: "dialogue", speaker: "NARRATOR (V.O.)", text: "“Every single dark store is a fixed-cost meter ticking 24/7—whether you place 100 orders today or 1,500.”" },
+          { type: "narrative", text: "Before a single tomato is sold, a dark store locks in heavy fixed overhead: ₹1.5–₹2.5 lakh/month in prime urban rent, cold-storage electricity bills, 15 to 20 full-time pickers/packers, and inventory shrinkage on perishable milk, bread, and produce." },
+          { type: "narrative", text: "To break even at the store level, a dark store needs roughly 1,100 to 1,400 orders per day with an Average Order Value (AOV) above ₹600. Below that threshold, fixed costs eat the company alive." },
+
+          { type: "cue", label: "08:00 — ACT III: THE PROOF IN NUMBERS (BLINKIT VS. SWIGGY VS. ZEPTO)" },
+          { type: "narrative", text: "Look at how India’s top three players stack up in public filings:" },
+          { type: "dialogue", speaker: "BLINKIT (ZOMATO)", text: "“With ~790+ dark stores and an AOV around ₹635–₹660, Blinkit turned Contribution Margin positive (~4% of GOV) and hit Adjusted EBITDA breakeven—backed by Zomato’s massive cash reserves and high-margin ad revenue from FMCG brands paying for top search placement.”" },
+          { type: "dialogue", speaker: "SWIGGY INSTAMART", text: "“Operating ~600+ dark stores with an AOV near ₹490–₹530, Instamart narrowed losses significantly by cross-leveraging Swiggy’s existing food-delivery fleet during off-peak afternoon hours, though lower AOV still compresses per-order contribution.”" },
+          { type: "dialogue", speaker: "ZEPTO’S LOSS PARADOX", text: "“Zepto grew revenue over 2x to ₹4,454 crore in FY24 while cutting loss percentage—yet still bled ₹1,248 crore. Why? Hyper-expansion. While Zepto’s mature dark stores in Mumbai and Bengaluru are profitable, Zepto aggressively opened hundreds of new dark stores across Tier-1 and Tier-2 cities. A brand-new dark store loses money for its first 6 to 9 months until neighborhood order density matures—and customer acquisition discounts add fuel to the fire.”" },
+
+          { type: "cue", label: "12:15 — THE CLIMAX / BUSINESS LESSON" },
+          { type: "narrative", text: "Quick commerce isn’t a grocery business—it’s a real-estate density and high-margin advertising business disguised as a delivery app. Once a dark store crosses 1,300 daily orders and sells high-margin electronics, beauty, and brand ads, the fixed cost stays flat while profits compound. Zepto isn’t losing because the model is broken; it’s losing because it’s buying territory before the land runs out." }
+        ]
+      },
+      {
+        num: "CS-03",
+        genre: "Brand Strategy & Business Model",
+        readTime: "5 MIN SCRIPT • ~11 MIN VIDEO",
+        title: "Wings Without Factories: How Red Bull Built a $11B Money-Printing Machine",
+        logline: "From a Thai truck-driver tonic to jumping out of the stratosphere—how Red Bull outsourced manufacturing and became a media empire that happens to sell cans.",
+        slug: "FORMAT: BRAND & BUSINESS DOCUMENTARY",
+        paragraphs: [
+          { type: "cue", label: "00:00 — THE HOOK [VISUAL: Felix Baumgartner standing at the edge of space, 128,000 feet above Earth]" },
+          { type: "narrative", text: "In 2012, 8 million people watched live on YouTube as a man jumped out of a helium balloon from the edge of space, breaking the sound barrier with his body. That stunt cost roughly $30 million—and it wasn’t funded by NASA or Hollywood. It was funded by a company that sells sugar water in a tiny silver-and-blue can." },
+          { type: "narrative", text: "Red Bull sells over 12 billion cans a year, generating more than €10.5 billion in revenue. Yet here is the wildest secret in corporate history: Red Bull doesn’t own a single factory." },
+
+          { type: "cue", label: "02:10 — ACT I: THE THAI TONIC & THE INSOMNIA EPIPHANY" },
+          { type: "narrative", text: "In 1982, an Austrian toothpaste marketing executive named Dietrich Mateschitz sat in a hotel bar in Bangkok, wiped out by jet lag. He ordered a local syrup drink called ‘Krating Daeng’—literally ‘Red Gaur’—created by Thai pharmacist Chaleo Yoovidhya for exhausted truck drivers and construction workers." },
+          { type: "dialogue", speaker: "NARRATOR (V.O.)", text: "“Within minutes, Mateschitz’s jet lag vanished. Market research agencies in Europe told him the drink tasted medicinal, looked strange, and had zero market. Mateschitz ignored them all. He partnered 49-49 with Yoovidhya—and rewrote the rules of consumer goods.”" },
+
+          { type: "cue", label: "04:45 — ACT II: THE ASSET-LIGHT MONEY MACHINE" },
+          { type: "narrative", text: "Traditional beverage giants like Coca-Cola and PepsiCo poured billions into bottling plants, aluminum lines, and trucking fleets. Mateschitz realized manufacturing is a low-margin commodity trap. Instead, Red Bull built an asset-light fortress:" },
+          { type: "narrative", text: "1. **Zero Manufacturing Overhead:** Red Bull outsources 100% of production, canning, and logistics to partners like Rauch in Austria, keeping capital expenditure near zero.\n2. **The 9-Cent Can:** Producing and shipping a can of Red Bull costs roughly 9 to 12 cents—yet it retails for $2.50 to $3.50. That creates an obscene ~70%+ gross margin.\n3. **The 30% Marketing Engine:** Where does all that profit go? Red Bull reinvests nearly 30% of its entire revenue straight back into marketing—roughly triple what Coca-Cola spends." },
+
+          { type: "cue", label: "07:50 — ACT III: DON'T BUY ADS—OWN THE CULTURE" },
+          { type: "narrative", text: "Instead of paying TV networks for boring 30-second commercials, Red Bull built Red Bull Media House. They bought two Formula 1 racing teams, six football clubs across Europe and the Americas, extreme mountain biking tours, and breakdancing championships." },
+          { type: "dialogue", speaker: "THE FLYWHEEL", text: "“When Red Bull broadcasts an F1 race or a cliff-diving event, they don’t pay for media space—they own the intellectual property. TV channels and sponsors actually pay Red Bull for broadcasting rights, turning their marketing department into a self-funding profit center.”" },
+
+          { type: "cue", label: "10:15 — THE OUTRO / TAKEAWAY" },
+          { type: "narrative", text: "Coca-Cola sells a drink using ads. Red Bull sells an adrenaline lifestyle—and the can is just the souvenir you buy at the gas station. By outsourcing the factory and owning the spectacle, Dietrich Mateschitz built the purest money-printing machine in modern marketing." }
+        ]
+      },
+      {
+        num: "CS-04",
+        genre: "Semiconductors & Monopolies",
+        readTime: "4 MIN SCRIPT • ~10 MIN VIDEO",
+        title: "The CUDA Trap: How a Gaming Chip Company Locked Down the Entire AI Economy",
+        logline: "Why AMD and Intel couldn't beat NVIDIA even with fast chips—the 18-year software moat that turned GPUs into $3 trillion gold.",
+        slug: "FORMAT: TECH STRATEGY CASE STUDY",
+        paragraphs: [
+          { type: "cue", label: "00:00 — THE HOOK [VISUAL: Jensen Huang in his signature leather jacket holding an H100 board]" },
+          { type: "narrative", text: "Every tech giant on Earth—Microsoft, Meta, Google, Amazon—desperately wants to stop paying NVIDIA 75% gross margins for AI chips. They have hundreds of billions of dollars and thousands of engineers. Yet NVIDIA still controls over 85% of the AI accelerator market. Why? Because NVIDIA’s real monopoly isn’t hardware—it’s a 2006 software platform called CUDA." },
+
+          { type: "cue", label: "02:30 — ACT I: PARALLEL COMPUTING & THE 2006 BET" },
+          { type: "narrative", text: "CPUs are like a few Formula 1 cars—fast at complex, sequential logic. GPUs are like a thousand buses—built to render millions of pixels simultaneously. In 2006, Jensen Huang made a bet Wall Street hated: he put CUDA inside every gaming GPU, letting scientists program graphics cards using standard C++ code—crushing NVIDIA’s stock price for years." },
+
+          { type: "cue", label: "05:15 — ACT II: THE 18-YEAR LOCK-IN" },
+          { type: "dialogue", speaker: "NARRATOR (V.O.)", text: "“For eighteen years, every university PhD student and AI lab wrote their code on CUDA because it was free and already sitting in their gaming PCs. By the time AI exploded in 2022, millions of lines of PyTorch and TensorFlow libraries were hard-wired into CUDA.”" },
+          { type: "narrative", text: "Switching from NVIDIA to AMD isn’t just swapping a chip—it means rewriting years of battle-tested software kernels while competitors race ahead." },
+
+          { type: "cue", label: "08:30 — THE OUTRO / TAKEAWAY" },
+          { type: "narrative", text: "Hardware specs can be copied in two years. An ecosystem of 5 million developers takes two decades. NVIDIA didn’t just sell shovels in the AI gold rush—they wrote the language every shovel speaks." }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // 3. RENDER CARDS & UNIFIED READER MODAL
+    // ==========================================
+    let activeList = stories;
+    let currentIndex = 0;
+
+    // Render Narrative Story Cards
     const storiesList = document.getElementById("storiesList");
     stories.forEach((story, idx) => {
       const card = document.createElement("div");
-      card.onclick = () => openStory(idx);
+      card.onclick = () => openScript(stories, idx);
       card.className = `${story.gradient} border border-borderDark rounded-3xl p-6 sm:p-7 transition duration-300 hover:border-cyanGlow/50 hover:-translate-y-0.5 cursor-pointer group`;
       card.innerHTML = `
         <div class="flex items-center justify-between mb-5">
@@ -519,6 +693,31 @@
         </div>
       `;
       storiesList.appendChild(card);
+    });
+
+    // Render Production Case Study Cards
+    const caseStudiesList = document.getElementById("caseStudiesList");
+    caseStudies.forEach((cs, idx) => {
+      const card = document.createElement("div");
+      card.onclick = () => openScript(caseStudies, idx);
+      card.className = `case-gradient border border-borderDark rounded-3xl p-6 sm:p-7 transition duration-300 hover:border-cyanGlow/60 hover:-translate-y-0.5 cursor-pointer group`;
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span class="font-mono text-xs font-bold text-cyanGlow tracking-wider">${cs.num} • ${cs.genre}</span>
+          <span class="font-mono text-[10px] bg-bgDark border border-borderDark text-slate-300 px-2.5 py-1 rounded-full uppercase">
+            ${cs.readTime.split('•')[1] || 'FULL SCRIPT'}
+          </span>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-bold text-white leading-snug mb-3 group-hover:text-cyanGlow transition">${cs.title}</h3>
+        <p class="text-slate-300 text-sm leading-relaxed mb-6">${cs.logline}</p>
+        <div class="pt-4 border-t border-borderDark/80 flex items-center justify-between gap-2">
+          <span class="font-mono text-[10px] tracking-[0.14em] text-slate-400 uppercase">${cs.slug}</span>
+          <span class="font-mono text-[11px] font-bold tracking-wider text-cyanGlow uppercase whitespace-nowrap group-hover:underline">
+            Read Full Script ↗
+          </span>
+        </div>
+      `;
+      caseStudiesList.appendChild(card);
     });
 
     // Mobile Menu Toggle
@@ -538,21 +737,31 @@
       setTimeout(() => (copyText.textContent = "Copy Email"), 2000);
     });
 
-    // Full Story Reader Modal Logic
+    // Universal Script Reader Modal Logic
     const sceneModal = document.getElementById("sceneModal");
+    const modalScrollContainer = document.getElementById("modalScrollContainer");
     const modalStoryBody = document.getElementById("modalStoryBody");
 
-    window.openStory = (idx) => {
-      currentStoryIndex = idx;
-      const s = stories[idx];
-      document.getElementById("modalTag").textContent = `${s.num} / ${s.genre}`;
-      document.getElementById("modalReadTime").textContent = s.readTime;
-      document.getElementById("modalTitle").textContent = s.title;
-      document.getElementById("modalLogline").textContent = `“${s.logline}”`;
-      document.getElementById("modalSlug").textContent = s.slug;
-      document.getElementById("modalCounter").textContent = `${idx + 1} / ${stories.length}`;
+    window.openScript = (list, idx) => {
+      activeList = list;
+      currentIndex = idx;
+      const item = list[idx];
 
-      modalStoryBody.innerHTML = s.paragraphs.map(block => {
+      document.getElementById("modalTag").textContent = `${item.num} / ${item.genre}`;
+      document.getElementById("modalReadTime").textContent = item.readTime;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalLogline").textContent = `“${item.logline}”`;
+      document.getElementById("modalSlug").textContent = item.slug;
+      document.getElementById("modalCounter").textContent = `${idx + 1} / ${list.length}`;
+
+      modalStoryBody.innerHTML = item.paragraphs.map(block => {
+        if (block.type === "cue") {
+          return `
+            <div class="pt-4 pb-1 border-b border-borderDark/80">
+              <span class="font-mono text-[11px] font-bold tracking-wider text-cyanGlow uppercase">${block.label}</span>
+            </div>
+          `;
+        }
         if (block.type === "dialogue") {
           return `
             <div class="bg-[#0d1620] border-l-2 border-cyanGlow pl-4 py-2.5 pr-3 rounded-r-xl my-3">
@@ -561,11 +770,11 @@
             </div>
           `;
         }
-        return `<p class="text-slate-300 leading-relaxed">${block.text}</p>`;
+        return `<p class="text-slate-300 leading-relaxed whitespace-pre-line">${block.text}</p>`;
       }).join("");
 
-      modalStoryBody.scrollTop = 0;
       sceneModal.classList.remove("hidden");
+      modalScrollContainer.scrollTop = 0;
       document.body.style.overflow = "hidden";
     };
 
@@ -580,25 +789,43 @@
     });
 
     document.getElementById("prevStoryBtn").addEventListener("click", () => {
-      const prev = (currentStoryIndex - 1 + stories.length) % stories.length;
-      openStory(prev);
+      const prev = (currentIndex - 1 + activeList.length) % activeList.length;
+      openScript(activeList, prev);
     });
 
     document.getElementById("nextStoryBtn").addEventListener("click", () => {
-      const next = (currentStoryIndex + 1) % stories.length;
-      openStory(next);
+      const next = (currentIndex + 1) % activeList.length;
+      openScript(activeList, next);
     });
 
     // Note Modal
     const noteModal = document.getElementById("noteModal");
     document.getElementById("openNoteModal").addEventListener("click", () => noteModal.classList.remove("hidden"));
     document.getElementById("closeNoteModal").addEventListener("click", () => noteModal.classList.add("hidden"));
+    noteModal.addEventListener("click", (e) => {
+      if (e.target === noteModal) noteModal.classList.add("hidden");
+    });
+
     document.getElementById("noteForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const name = e.target.querySelector("input").value;
+      const type = document.getElementById("projectType").value;
       const msg = e.target.querySelector("textarea").value;
-      window.location.href = `mailto:charanbathuka1609@gmail.com?subject=Story Note from ${encodeURIComponent(name)}&body=${encodeURIComponent(msg)}`;
+      const subject = `[${type}] Script Inquiry from ${name}`;
+      window.location.href = `mailto:charanbathuka1609@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
       noteModal.classList.add("hidden");
+    });
+
+    // Keyboard Shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal();
+        noteModal.classList.add("hidden");
+      }
+      if (!sceneModal.classList.contains("hidden")) {
+        if (e.key === "ArrowRight") document.getElementById("nextStoryBtn").click();
+        if (e.key === "ArrowLeft") document.getElementById("prevStoryBtn").click();
+      }
     });
   </script>
 </body>
