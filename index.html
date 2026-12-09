@@ -43,29 +43,87 @@
     }
   </script>
   <style>
+    :root {
+      --scroll-y: 0px;
+      --scroll-progress: 0;
+    }
+
     body {
       background-color: #05080b;
       color: #f1f5f9;
       overflow-x: hidden;
     }
 
-    /* Engineering Blueprint Dot Matrix Background */
+    /* Engineering Blueprint Dot Matrix Background with Subtle Scroll Parallax */
     .blueprint-grid {
       background-image: radial-gradient(rgba(76, 232, 244, 0.11) 1px, transparent 1px);
       background-size: 26px 26px;
+      background-position: 0 calc(var(--scroll-y) * -0.08);
     }
 
-    .ambient-glow {
-      background:
-        radial-gradient(circle at 82% 8%, rgba(76, 232, 244, 0.14) 0%, rgba(5, 8, 11, 0) 45%),
-        radial-gradient(circle at 12% 65%, rgba(14, 116, 144, 0.09) 0%, rgba(5, 8, 11, 0) 50%);
+    /* SVG Film Grain Texture Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Scroll-Linked Ambient Orbs */
+    .ambient-orb-top {
+      transform: translate3d(
+        calc(var(--scroll-progress) * -55px),
+        calc(var(--scroll-y) * 0.16),
+        0
+      );
+      will-change: transform;
+    }
+
+    .ambient-orb-bottom {
+      transform: translate3d(
+        calc(var(--scroll-progress) * 45px),
+        calc(var(--scroll-y) * -0.1),
+        0
+      );
+      will-change: transform;
+    }
+
+    /* Multi-Layered Glassmorphism with Specular Top Rim Light */
+    .glass-nav {
+      background: linear-gradient(
+        180deg,
+        rgba(14, 24, 36, 0.78) 0%,
+        rgba(8, 14, 22, 0.88) 100%
+      );
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid rgba(76, 232, 244, 0.16);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+        0 20px 40px -15px rgba(0, 0, 0, 0.75);
+    }
+
+    .glass-panel {
+      background: linear-gradient(
+        150deg,
+        rgba(15, 26, 40, 0.68) 0%,
+        rgba(7, 12, 19, 0.85) 100%
+      );
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(76, 232, 244, 0.13);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+        0 18px 36px -16px rgba(0, 0, 0, 0.7);
     }
 
     /* Spotlight Hover Card Architecture */
     .spotlight-card {
       position: relative;
-      background: linear-gradient(155deg, rgba(13, 22, 34, 0.92) 0%, rgba(8, 13, 20, 0.98) 100%);
       overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.35s ease;
     }
     .spotlight-card::before {
       content: "";
@@ -75,7 +133,7 @@
       padding: 1px;
       background: radial-gradient(
         420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(76, 232, 244, 0.55),
+        rgba(76, 232, 244, 0.65),
         transparent 45%
       );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -85,19 +143,109 @@
       opacity: 0;
       transition: opacity 0.3s ease;
     }
-    .spotlight-card:hover::before {
+    .spotlight-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(76, 232, 244, 0.06),
+        transparent 55%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .spotlight-card:hover::before,
+    .spotlight-card:hover::after {
       opacity: 1;
     }
+    .spotlight-card:hover {
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+        0 24px 48px -16px rgba(0, 0, 0, 0.85),
+        0 0 24px -8px rgba(76, 232, 244, 0.18);
+    }
 
-    /* Scroll Reveal Animation */
+    /* Scroll-Linked Circuit Spine Fill */
+    .circuit-spine-fill {
+      transform: scaleY(var(--scroll-progress));
+      transform-origin: top;
+      will-change: transform;
+    }
+
+    /* Circuit Node Active Pulse */
+    .circuit-node {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .reveal-section.is-visible .circuit-node {
+      background-color: #4ce8f4;
+      box-shadow: 0 0 14px #4ce8f4, 0 0 28px rgba(76, 232, 244, 0.4);
+      transform: scale(1.25);
+    }
+
+    /* Scroll-Triggered Staggered Reveals */
     .reveal-section {
       opacity: 0;
-      transform: translateY(22px);
+      transform: translateY(20px);
       transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal-section.is-visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
+      filter: blur(3px);
+      transition:
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.3s ease,
+        box-shadow 0.35s ease;
+      transition-delay: calc(var(--stagger, 0) * 75ms);
+    }
+    .reveal-section.is-visible .reveal-item,
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    /* Magnetic Button Micro-Interaction */
+    .magnetic-btn {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+      will-change: transform;
+    }
+
+    /* Native View Transitions API Curve */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 260ms;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Smooth Modal Entrance & Exit */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-dialog {
+      opacity: 0;
+      transform: translateY(16px) scale(0.97);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+    }
+    .modal-backdrop.is-open .modal-dialog {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
     /* Custom Scrollbar */
@@ -115,6 +263,20 @@
       background: #4ce8f4;
     }
 
+    /* Accessibility: Respect OS Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section, .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+
     /* Clean Print / PDF Export Mode for Scripts */
     @media print {
       body * {
@@ -127,6 +289,7 @@
         position: static;
         background: #ffffff !important;
         padding: 0 !important;
+        opacity: 1 !important;
       }
       #modalDialogBox {
         max-height: none !important;
@@ -134,6 +297,8 @@
         box-shadow: none !important;
         background: #ffffff !important;
         color: #000000 !important;
+        transform: none !important;
+        opacity: 1 !important;
       }
       #modalScrollContainer {
         overflow: visible !important;
@@ -150,54 +315,60 @@
 </head>
 <body class="antialiased selection:bg-cyanGlow selection:text-bgDark blueprint-grid">
 
-  <!-- Ambient Top Glow -->
-  <div class="fixed inset-0 ambient-glow pointer-events-none z-0"></div>
+  <!-- Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Scroll-Linked Ambient Glass Light Orbs -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <div class="ambient-orb-top absolute -top-24 right-[6%] w-[460px] h-[460px] rounded-full bg-cyanGlow/[0.11] blur-[110px]"></div>
+    <div class="ambient-orb-bottom absolute top-[52%] -left-24 w-[420px] h-[420px] rounded-full bg-cyan-600/[0.09] blur-[120px]"></div>
+  </div>
 
   <!-- Top Scroll Signal Progress Line -->
   <div class="fixed top-0 left-0 right-0 h-[2px] bg-borderDark/50 z-50">
-    <div id="globalScrollBar" class="h-full bg-cyanGlow shadow-[0_0_10px_#4ce8f4] transition-all duration-75" style="width: 0%"></div>
+    <div id="globalScrollBar" class="h-full bg-gradient-to-r from-cyan-400 via-cyanGlow to-white shadow-[0_0_12px_#4ce8f4] transition-all duration-75" style="width: 0%"></div>
   </div>
 
-  <!-- Floating Telemetry Pill Navbar -->
+  <!-- Floating Glass Telemetry Pill Navbar -->
   <header class="fixed top-4 left-0 right-0 z-40 px-4">
-    <nav class="max-w-3xl mx-auto bg-[#091017]/85 backdrop-blur-xl border border-borderDark rounded-full px-4 sm:px-5 py-2.5 flex items-center justify-between shadow-2xl shadow-black/60">
+    <nav class="max-w-3xl mx-auto glass-nav rounded-full px-4 sm:px-5 py-2.5 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <a href="#" class="w-9 h-9 rounded-full border border-cyanGlow/50 bg-cyanGlow/5 flex items-center justify-center font-mono text-xs font-bold text-cyanGlow tracking-wider hover:bg-cyanGlow/15 transition">
+        <a href="#" class="magnetic-btn w-9 h-9 rounded-full border border-cyanGlow/50 bg-cyanGlow/10 flex items-center justify-center font-mono text-xs font-bold text-cyanGlow tracking-wider hover:bg-cyanGlow/20 transition">
           RC
         </a>
         <!-- Live SMPTE / Telemetry Status -->
-        <div class="hidden sm:flex items-center gap-2 border-l border-borderDark pl-3 font-mono text-[10px] text-slate-400">
+        <div class="hidden sm:flex items-center gap-2 border-l border-borderDark/80 pl-3 font-mono text-[10px] text-slate-400">
           <span class="w-1.5 h-1.5 rounded-full bg-cyanGlow animate-pulse"></span>
           <span id="navTimecode" class="text-slate-300 tracking-wider">TC 00:00:00:00</span>
         </div>
       </div>
 
       <!-- Desktop Inline Links -->
-      <div class="hidden md:flex items-center gap-5 font-mono text-[11px] tracking-widest uppercase text-slate-400">
-        <a href="#why" data-nav="why" class="nav-item hover:text-cyanGlow transition">01.Why</a>
-        <a href="#worlds" data-nav="worlds" class="nav-item hover:text-cyanGlow transition">02.Worlds</a>
-        <a href="#casestudies" data-nav="casestudies" class="nav-item hover:text-cyanGlow transition">03.Scripts</a>
-        <a href="#process" data-nav="process" class="nav-item hover:text-cyanGlow transition">04.Pipeline</a>
-        <a href="#craft" data-nav="craft" class="nav-item hover:text-cyanGlow transition">05.Craft</a>
-        <a href="#contact" class="px-3.5 py-1.5 rounded-full bg-cyanGlow/10 border border-cyanGlow/40 text-cyanGlow hover:bg-cyanGlow hover:text-bgDark font-bold transition">Signal</a>
+      <div class="hidden md:flex items-center gap-4 lg:gap-5 font-mono text-[11px] tracking-widest uppercase text-slate-400">
+        <a href="#why" data-nav="why" class="nav-item hover:text-cyanGlow transition-colors">01.Why</a>
+        <a href="#worlds" data-nav="worlds" class="nav-item hover:text-cyanGlow transition-colors">02.Worlds</a>
+        <a href="#casestudies" data-nav="casestudies" class="nav-item hover:text-cyanGlow transition-colors">03.Scripts</a>
+        <a href="#process" data-nav="process" class="nav-item hover:text-cyanGlow transition-colors">04.Scope</a>
+        <a href="#craft" data-nav="craft" class="nav-item hover:text-cyanGlow transition-colors">05.Craft</a>
+        <a href="#contact" class="magnetic-btn px-3.5 py-1.5 rounded-full bg-cyanGlow/15 border border-cyanGlow/45 text-cyanGlow hover:bg-cyanGlow hover:text-bgDark font-bold transition">Free Hook</a>
       </div>
 
       <!-- Mobile Hamburger -->
       <button id="menuBtn" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden w-9 h-9 rounded-full border border-borderDark flex flex-col items-center justify-center gap-1 hover:border-cyanGlow/50 transition">
-        <span class="w-4 h-0.5 bg-slate-300"></span>
-        <span class="w-4 h-0.5 bg-slate-300"></span>
+        <span class="w-4 h-0.5 bg-slate-300 transition-transform"></span>
+        <span class="w-4 h-0.5 bg-slate-300 transition-transform"></span>
       </button>
     </nav>
 
-    <!-- Dropdown Mobile Menu -->
-    <div id="mobileMenu" class="hidden md:hidden max-w-3xl mx-auto mt-2 bg-[#091017]/95 backdrop-blur-xl border border-borderDark rounded-2xl p-4 shadow-2xl">
+    <!-- Dropdown Mobile Glass Menu -->
+    <div id="mobileMenu" class="hidden md:hidden max-w-3xl mx-auto mt-2 glass-panel rounded-2xl p-4">
       <div class="flex flex-col space-y-3 font-mono text-xs tracking-widest uppercase text-slate-300">
-        <a href="#why" class="menu-link hover:text-cyanGlow py-1">01 / The Why</a>
-        <a href="#worlds" class="menu-link hover:text-cyanGlow py-1">02 / The Worlds</a>
-        <a href="#casestudies" class="menu-link hover:text-cyanGlow py-1">03 / Production Case Studies</a>
-        <a href="#process" class="menu-link hover:text-cyanGlow py-1">04 / Execution Pipeline</a>
-        <a href="#craft" class="menu-link hover:text-cyanGlow py-1">05 / The Craft</a>
-        <a href="#contact" class="menu-link hover:text-cyanGlow py-1">06 / Contact</a>
+        <a href="#why" class="menu-link hover:text-cyanGlow py-1 transition">01 / The Why</a>
+        <a href="#worlds" class="menu-link hover:text-cyanGlow py-1 transition">02 / The Worlds</a>
+        <a href="#casestudies" class="menu-link hover:text-cyanGlow py-1 transition">03 / Production Case Studies</a>
+        <a href="#process" class="menu-link hover:text-cyanGlow py-1 transition">04 / Pipeline & Deliverables</a>
+        <a href="#craft" class="menu-link hover:text-cyanGlow py-1 transition">05 / The Craft</a>
+        <a href="#contact" class="menu-link hover:text-cyanGlow py-1 transition">06 / Free 45s Hook Audit</a>
       </div>
     </div>
   </header>
@@ -206,48 +377,50 @@
 
     <!-- HERO SECTION -->
     <section class="mb-24 relative">
-      <!-- Interactive Oscilloscope Signal Canvas -->
-      <div class="mb-7 rounded-2xl border border-borderDark/80 bg-[#070c12]/80 backdrop-blur-sm px-4 py-3 flex items-center justify-between gap-4 overflow-hidden">
+      <!-- Interactive Glass Oscilloscope Signal Canvas -->
+      <div class="mb-7 rounded-2xl glass-panel px-4 py-3 flex items-center justify-between gap-4 overflow-hidden">
         <div class="flex items-center gap-2.5 shrink-0">
           <span class="w-2 h-2 rounded-full bg-cyanGlow shadow-[0_0_8px_#4ce8f4]"></span>
           <span class="font-mono text-[10px] tracking-[0.2em] text-cyanGlow uppercase">CH-1 // NARRATIVE FREQ</span>
         </div>
-        <canvas id="signalCanvas" class="h-7 w-full max-w-[260px] sm:max-w-[380px] opacity-90"></canvas>
-        <span class="hidden sm:inline font-mono text-[10px] text-slate-500 uppercase tracking-widest shrink-0">87.4 MHz</span>
+        <canvas id="signalCanvas" class="h-7 w-full max-w-[260px] sm:max-w-[380px] opacity-95"></canvas>
+        <span class="hidden sm:inline font-mono text-[10px] text-slate-400 uppercase tracking-widest shrink-0">87.4 MHz</span>
       </div>
 
       <div class="flex items-center gap-3 mb-5">
-        <span class="w-7 h-[2px] bg-cyanGlow"></span>
+        <span class="w-7 h-[2px] bg-cyanGlow shadow-[0_0_8px_#4ce8f4]"></span>
         <p class="font-mono text-[11px] tracking-[0.22em] text-slate-400 uppercase leading-relaxed">
-          Student / BTech-ECE / Script Writer
+          Student / BTech-ECE / Retention Script Writer
         </p>
       </div>
 
       <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight leading-[1.02] mb-6">
         <span class="block text-white">RAM</span>
-        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-cyanGlow via-[#8ff3fa] to-cyanGlow">CHARAN</span>
+        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-cyanGlow via-[#9bf6fc] to-cyanGlow">CHARAN</span>
       </h1>
 
       <p class="text-xl sm:text-2xl font-medium text-slate-100 leading-snug mb-6 max-w-2xl">
-        An <span class="text-cyanGlow">eudaimonic</span> storyteller building bright ideas from the beautiful chaos of engineering.
+        An <span class="text-cyanGlow">eudaimonic</span> storyteller building high-retention tech & business documentaries from the beautiful chaos of engineering.
       </p>
 
       <p class="text-slate-400 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
-        Scripts with a pulse. Characters with a point of view. Stories that leave the room a little different than they found it.
+        Scripts with a pulse. Hooks engineered to stop the scroll in 5 seconds. Stories that leave the viewer a little different than they found them.
       </p>
 
-      <!-- CTA Buttons -->
-      <div class="flex flex-wrap gap-3 mb-12">
-        <a href="#casestudies" class="inline-flex items-center gap-2 bg-cyanGlow text-bgDark font-mono text-xs font-bold tracking-wider uppercase px-6 py-3.5 rounded-full hover:brightness-110 shadow-[0_0_25px_rgba(76,232,244,0.25)] transition">
-          Read Case Studies <span>→</span>
+      <!-- Magnetic CTA Buttons -->
+      <div class="flex flex-wrap gap-3.5 mb-12">
+        <a href="#casestudies" class="magnetic-btn group inline-flex items-center gap-2.5 bg-cyanGlow text-bgDark font-mono text-xs font-bold tracking-wider uppercase px-6 py-3.5 rounded-full hover:brightness-110 shadow-[0_0_28px_rgba(76,232,244,0.3)]">
+          <span>Read Case Studies</span>
+          <span class="transition-transform duration-200 group-hover:translate-x-1">→</span>
         </a>
-        <a href="#contact" class="inline-flex items-center gap-2 border border-borderDark bg-cardDark/80 text-slate-200 font-mono text-xs font-medium tracking-wider uppercase px-6 py-3.5 rounded-full hover:border-cyanGlow/50 transition">
-          Get In Touch <span>↘</span>
+        <a href="#contact" class="magnetic-btn group inline-flex items-center gap-2.5 glass-panel text-slate-200 font-mono text-xs font-medium tracking-wider uppercase px-6 py-3.5 rounded-full hover:border-cyanGlow/50">
+          <span>Claim Free 45s Hook</span>
+          <span class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5">↘</span>
         </a>
       </div>
 
-      <!-- Catchy Quote Box -->
-      <div class="border-l-2 border-cyanGlow pl-4 py-1.5 bg-gradient-to-r from-cyanGlow/5 to-transparent rounded-r-xl">
+      <!-- Catchy Glass Quote Box -->
+      <div class="glass-panel border-l-2 border-l-cyanGlow pl-4 pr-5 py-3 rounded-r-2xl">
         <p class="font-mono text-xs sm:text-sm tracking-[0.16em] text-slate-200 uppercase leading-relaxed">
           “Circuits run on voltage. Stories run on hunger.”
         </p>
@@ -255,12 +428,15 @@
     </section>
 
     <!-- SIGNAL ARCHITECTURE CIRCUIT SPINE WRAPPER -->
-    <div class="relative sm:pl-8 sm:border-l border-borderDark/70 space-y-24">
+    <div class="relative sm:pl-8 space-y-24">
+      <!-- Base Track + Scroll-Linked Cyan Energy Spine -->
+      <div class="hidden sm:block absolute left-0 top-2 bottom-2 w-[1px] bg-borderDark/70" aria-hidden="true">
+        <div class="circuit-spine-fill w-full h-full bg-gradient-to-b from-cyanGlow via-cyanGlow to-transparent shadow-[0_0_10px_#4ce8f4]"></div>
+      </div>
 
       <!-- 01 / THE WHY -->
       <section id="why" data-section="why" class="reveal-section relative pt-2">
-        <!-- Circuit Node -->
-        <span class="hidden sm:flex absolute -left-[37px] top-3 w-2.5 h-2.5 rounded-full bg-bgDark border-2 border-cyanGlow shadow-[0_0_8px_#4ce8f4]"></span>
+        <span class="circuit-node hidden sm:flex absolute -left-[37px] top-3 w-2.5 h-2.5 rounded-full bg-bgDark border-2 border-cyanGlow"></span>
 
         <p class="font-mono text-[11px] tracking-[0.22em] text-cyanGlow uppercase mb-3">
           01 / The Why
@@ -275,41 +451,41 @@
             I am Ram Charan — an ECE student who sees the world as a collection of signals, scenes, and stories waiting for the right frequency.
           </p>
           <p>
-            To be eudaimonic is to chase a life that feels deeply lived, not just successfully completed. That is the lens I bring to every script: curiosity at the start, empathy in the middle, and a reason to keep watching at the end.
+            To be eudaimonic is to chase a life that feels deeply lived, not just successfully completed. That is the lens I bring to every script: curiosity at the start, tension in the middle, and a reason to keep watching at the end.
           </p>
         </div>
 
-        <!-- Mini Telemetry Stats Row -->
-        <div class="grid grid-cols-3 gap-4 border border-borderDark bg-cardDark/70 rounded-2xl p-5 mb-8">
+        <!-- Mini Glass Telemetry Stats Row -->
+        <div class="reveal-item grid grid-cols-3 gap-4 glass-panel rounded-2xl p-5 mb-8">
           <div>
             <div class="text-2xl sm:text-3xl font-bold text-white mb-1">B.Tech</div>
-            <div class="font-mono text-[10px] tracking-[0.16em] text-slate-400 uppercase">ECE / In Progress</div>
+            <div class="font-mono text-[10px] tracking-[0.16em] text-slate-400 uppercase">ECE / Systems Mind</div>
           </div>
-          <div class="border-l border-borderDark pl-4">
-            <div class="text-2xl sm:text-3xl font-bold text-cyanGlow mb-1">05</div>
-            <div class="font-mono text-[10px] tracking-[0.16em] text-slate-400 uppercase">Story Worlds</div>
+          <div class="border-l border-borderDark/80 pl-4">
+            <div class="text-2xl sm:text-3xl font-bold text-cyanGlow mb-1">150</div>
+            <div class="font-mono text-[10px] tracking-[0.16em] text-slate-400 uppercase">Target VO WPM</div>
           </div>
-          <div class="border-l border-borderDark pl-4">
-            <div class="text-2xl sm:text-3xl font-bold text-cyanGlow mb-1">04</div>
-            <div class="font-mono text-[10px] tracking-[0.16em] text-slate-400 uppercase">Case Scripts</div>
+          <div class="border-l border-borderDark/80 pl-4">
+            <div class="text-2xl sm:text-3xl font-bold text-cyanGlow mb-1">72 Hr</div>
+            <div class="font-mono text-[10px] tracking-[0.16em] text-slate-400 uppercase">Full Script Spec</div>
           </div>
         </div>
 
-        <!-- 3 Pillar Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="spotlight-card border border-borderDark rounded-2xl p-6">
+        <!-- 3 Staggered Glass Pillar Cards -->
+        <div class="stagger-group grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="spotlight-card glass-panel rounded-2xl p-6 hover:-translate-y-1">
             <div class="font-mono text-xs text-cyanGlow mb-4">NODE // 01</div>
             <h3 class="text-xl font-bold text-white tracking-wide uppercase mb-2">Explore</h3>
             <p class="text-slate-400 text-sm">Ask better questions.</p>
           </div>
 
-          <div class="spotlight-card border border-borderDark rounded-2xl p-6">
+          <div class="spotlight-card glass-panel rounded-2xl p-6 hover:-translate-y-1">
             <div class="font-mono text-xs text-cyanGlow mb-4">NODE // 02</div>
             <h3 class="text-xl font-bold text-white tracking-wide uppercase mb-2">Experience</h3>
             <p class="text-slate-400 text-sm">Stay for the messy middle.</p>
           </div>
 
-          <div class="spotlight-card border border-borderDark rounded-2xl p-6">
+          <div class="spotlight-card glass-panel rounded-2xl p-6 hover:-translate-y-1">
             <div class="font-mono text-xs text-cyanGlow mb-4">NODE // 03</div>
             <h3 class="text-xl font-bold text-white tracking-wide uppercase mb-2">Evolve</h3>
             <p class="text-slate-400 text-sm">Leave the page changed.</p>
@@ -319,7 +495,7 @@
 
       <!-- 02 / THE WORLDS -->
       <section id="worlds" data-section="worlds" class="reveal-section relative pt-2">
-        <span class="hidden sm:flex absolute -left-[37px] top-3 w-2.5 h-2.5 rounded-full bg-bgDark border-2 border-cyanGlow shadow-[0_0_8px_#4ce8f4]"></span>
+        <span class="circuit-node hidden sm:flex absolute -left-[37px] top-3 w-2.5 h-2.5 rounded-full bg-bgDark border-2 border-cyanGlow"></span>
 
         <p class="font-mono text-[11px] tracking-[0.22em] text-cyanGlow uppercase mb-3">
           02 / The Worlds
@@ -332,14 +508,14 @@
           A small reel of narrative themes I keep returning to — filter by genre or tap any card to step inside the full script.
         </p>
 
-        <!-- Interactive Genre Filter Bar -->
+        <!-- Interactive Glass Genre Filter Bar -->
         <div id="genreFilters" class="flex flex-wrap gap-2 mb-7">
-          <button data-genre="ALL" class="genre-btn active px-3.5 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-wider bg-cyanGlow text-bgDark font-bold transition">All (05)</button>
-          <button data-genre="Drama" class="genre-btn px-3.5 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-wider border border-borderDark bg-cardDark text-slate-300 hover:border-cyanGlow/50 transition">Drama</button>
-          <button data-genre="Romance" class="genre-btn px-3.5 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-wider border border-borderDark bg-cardDark text-slate-300 hover:border-cyanGlow/50 transition">Romance</button>
-          <button data-genre="Thriller" class="genre-btn px-3.5 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-wider border border-borderDark bg-cardDark text-slate-300 hover:border-cyanGlow/50 transition">Thriller</button>
-          <button data-genre="Comedy" class="genre-btn px-3.5 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-wider border border-borderDark bg-cardDark text-slate-300 hover:border-cyanGlow/50 transition">Comedy</button>
-          <button data-genre="Experimental" class="genre-btn px-3.5 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-wider border border-borderDark bg-cardDark text-slate-300 hover:border-cyanGlow/50 transition">Experimental</button>
+          <button data-genre="ALL" class="genre-btn active px-3.5 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-wider bg-cyanGlow text-bgDark font-bold shadow-[0_0_16px_rgba(76,232,244,0.28)] transition">All (05)</button>
+          <button data-genre="Drama" class="genre-btn px-3.5 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-wider glass-panel text-slate-300 hover:border-cyanGlow/50 hover:text-white transition">Drama</button>
+          <button data-genre="Romance" class="genre-btn px-3.5 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-wider glass-panel text-slate-300 hover:border-cyanGlow/50 hover:text-white transition">Romance</button>
+          <button data-genre="Thriller" class="genre-btn px-3.5 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-wider glass-panel text-slate-300 hover:border-cyanGlow/50 hover:text-white transition">Thriller</button>
+          <button data-genre="Comedy" class="genre-btn px-3.5 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-wider glass-panel text-slate-300 hover:border-cyanGlow/50 hover:text-white transition">Comedy</button>
+          <button data-genre="Experimental" class="genre-btn px-3.5 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-wider glass-panel text-slate-300 hover:border-cyanGlow/50 hover:text-white transition">Experimental</button>
         </div>
 
         <!-- Story Cards Container -->
@@ -348,10 +524,10 @@
 
       <!-- 03 / FOR PRODUCTION READY CASE STUDIES :: -->
       <section id="casestudies" data-section="casestudies" class="reveal-section relative pt-2">
-        <span class="hidden sm:flex absolute -left-[37px] top-3 w-2.5 h-2.5 rounded-full bg-bgDark border-2 border-cyanGlow shadow-[0_0_8px_#4ce8f4]"></span>
+        <span class="circuit-node hidden sm:flex absolute -left-[37px] top-3 w-2.5 h-2.5 rounded-full bg-bgDark border-2 border-cyanGlow"></span>
 
-        <div class="inline-flex items-center gap-2 border border-cyanGlow/30 bg-cyanGlow/5 rounded-full px-3.5 py-1 mb-4">
-          <span class="w-1.5 h-1.5 rounded-full bg-cyanGlow"></span>
+        <div class="inline-flex items-center gap-2 glass-panel border-cyanGlow/30 rounded-full px-3.5 py-1 mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyanGlow animate-pulse"></span>
           <span class="font-mono text-[10px] tracking-[0.2em] text-cyanGlow uppercase">Creator & Documentary Spec</span>
         </div>
 
@@ -360,73 +536,170 @@
         </h2>
 
         <p class="text-slate-400 text-base leading-relaxed mb-8 max-w-2xl">
-          Full-length, retention-engineered business & tech documentary scripts—complete with visual cues, unit economics breakdowns, and voiceover pacing. Tap any script to read the full production draft or switch to Teleprompter mode.
+          Full-length, retention-engineered business & tech documentary scripts—complete with <span class="text-slate-200">Packaging Blueprints (3 Title Angles + Thumbnail Concept)</span>, visual cues, and voiceover pacing. Tap any card to open the Script Studio or switch to VO Teleprompter mode.
         </p>
 
-        <!-- Case Study Cards Container -->
+        <!-- UPGRADE D: LIVE HOOK SURGERY INTERACTIVE COMPARISON WIDGET -->
+        <div class="reveal-item glass-panel rounded-3xl p-5 sm:p-6 mb-8 border-cyanGlow/25">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-borderDark/80">
+            <div>
+              <span class="font-mono text-[10px] tracking-[0.2em] text-cyanGlow uppercase block">Live Retention Lab // 5-Second Test</span>
+              <h3 class="text-base sm:text-lg font-bold text-white mt-0.5">See the difference in opening-second retention</h3>
+            </div>
+            <!-- Toggle Pills -->
+            <div class="inline-flex bg-bgDark/90 p-1 rounded-full border border-borderDark self-start sm:self-auto">
+              <button id="hookTabWeak" class="px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider text-slate-400 hover:text-white transition">
+                Standard Intro
+              </button>
+              <button id="hookTabStrong" class="px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider bg-cyanGlow text-bgDark font-bold shadow-[0_0_12px_rgba(76,232,244,0.3)] transition">
+                Retention Hook ✦
+              </button>
+            </div>
+          </div>
+
+          <div id="hookDemoContainer" class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="hookDemoBadge" class="font-mono text-[10px] px-2.5 py-0.5 rounded bg-cyanGlow/15 text-cyanGlow border border-cyanGlow/30 uppercase tracking-wider">
+                HIGH RETENTION • CURIOSITY GAP + PARADOX
+              </span>
+              <span id="hookDemoDropoff" class="font-mono text-[10px] text-emerald-400 uppercase tracking-wider">
+                Est. 30s Hold: ~74%+
+              </span>
+            </div>
+            <p id="hookDemoScript" class="text-sm sm:text-base text-white leading-relaxed font-normal bg-bgDark/65 border-l-2 border-cyanGlow p-4 rounded-r-xl">
+              “In June 2017, eight researchers inside Google published a 15-page paper titled ‘Attention Is All You Need.’ Look closely at the ‘T’ in ChatGPT—it stands for Transformer. Google literally invented the architecture that sparked the AI revolution. Yet five years later, when OpenAI launched ChatGPT, Wall Street declared Google dead...”
+            </p>
+            <p id="hookDemoNote" class="font-mono text-[11px] text-slate-400">
+              <span class="text-cyanGlow font-bold">WHY IT WORKS:</span> Opens with a hidden Easter egg (‘T’ in ChatGPT), establishes immediate stakes, and sets up an unresolved contradiction within 14 seconds.
+            </p>
+          </div>
+        </div>
+
+        <!-- Case Study Cards Container (With Packaging Blueprints) -->
         <div id="caseStudiesList" class="space-y-6"></div>
       </section>
 
-      <!-- 04 / EXECUTION PIPELINE (HOW I WORK) -->
+      <!-- 04 / EXECUTION PIPELINE & DELIVERABLES SCOPE -->
       <section id="process" data-section="process" class="reveal-section relative pt-2">
-        <span class="hidden sm:flex absolute -left-[37px] top-3 w-2.5 h-2.5 rounded-full bg-bgDark border-2 border-cyanGlow shadow-[0_0_8px_#4ce8f4]"></span>
+        <span class="circuit-node hidden sm:flex absolute -left-[37px] top-3 w-2.5 h-2.5 rounded-full bg-bgDark border-2 border-cyanGlow"></span>
 
         <p class="font-mono text-[11px] tracking-[0.22em] text-cyanGlow uppercase mb-3">
-          04 / Execution Pipeline
+          04 / Execution Pipeline & Scope
         </p>
         <h2 class="text-3xl sm:text-4xl font-bold leading-tight mb-4">
           <span class="text-white block">From raw brief</span>
           <span class="text-cyanGlow block">to ready-to-shoot.</span>
         </h2>
         <p class="text-slate-400 text-base leading-relaxed mb-8 max-w-2xl">
-          Engineered like a hardware pipeline: zero fluff, verified primary sources, and predictable turnaround for creators and brands.
+          Engineered like a hardware pipeline: zero fluff, verified primary sources, and clear deliverable scopes for creators and brands.
         </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="spotlight-card border border-borderDark rounded-2xl p-6 flex flex-col justify-between">
+        <!-- 3-Stage Workflow -->
+        <div class="stagger-group grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+          <div class="spotlight-card glass-panel rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="font-mono text-xs text-cyanGlow font-bold">STAGE 01</span>
-                <span class="font-mono text-[10px] text-slate-300 bg-bgDark border border-borderDark px-2.5 py-0.5 rounded-full">0–24 HRS</span>
+                <span class="font-mono text-[10px] text-slate-300 bg-bgDark/80 border border-borderDark px-2.5 py-0.5 rounded-full">0–24 HRS</span>
               </div>
               <h3 class="text-lg font-bold text-white mb-2">Signal & Angle Lock</h3>
               <p class="text-slate-400 text-sm leading-relaxed">
-                Forensic research into earnings filings, silicon specs, or story arcs to engineer a high-CTR hook and core thesis before writing Scene 1.
+                Forensic research into earnings filings, silicon specs, or story arcs to engineer 3 high-CTR title hooks and a core thesis before Scene 1.
               </p>
             </div>
           </div>
 
-          <div class="spotlight-card border border-borderDark rounded-2xl p-6 flex flex-col justify-between">
+          <div class="spotlight-card glass-panel rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="font-mono text-xs text-cyanGlow font-bold">STAGE 02</span>
-                <span class="font-mono text-[10px] text-slate-300 bg-bgDark border border-borderDark px-2.5 py-0.5 rounded-full">48–72 HRS</span>
+                <span class="font-mono text-[10px] text-slate-300 bg-bgDark/80 border border-borderDark px-2.5 py-0.5 rounded-full">48–72 HRS</span>
               </div>
               <h3 class="text-lg font-bold text-white mb-2">Retention Architecture</h3>
               <p class="text-slate-400 text-sm leading-relaxed">
-                Full voiceover script paced at 145–155 WPM with embedded B-roll cues, data-chart callouts, and pattern interrupts every 90 seconds.
+                Full voiceover script paced at 145–155 WPM with embedded B-roll cues, data-chart callouts, and pattern interrupts every 75–90 seconds.
               </p>
             </div>
           </div>
 
-          <div class="spotlight-card border border-borderDark rounded-2xl p-6 flex flex-col justify-between">
+          <div class="spotlight-card glass-panel rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="font-mono text-xs text-cyanGlow font-bold">STAGE 03</span>
-                <span class="font-mono text-[10px] text-slate-300 bg-bgDark border border-borderDark px-2.5 py-0.5 rounded-full">PRODUCTION</span>
+                <span class="font-mono text-[10px] text-slate-300 bg-bgDark/80 border border-borderDark px-2.5 py-0.5 rounded-full">PRODUCTION</span>
               </div>
               <h3 class="text-lg font-bold text-white mb-2">Polish & VO Handoff</h3>
               <p class="text-slate-400 text-sm leading-relaxed">
-                Rapid revision pass to sharpen transitions and deliver a clean, two-column production doc ready for your narrator and video editor.
+                Rapid revision pass to sharpen transitions and deliver a clean two-column AV production script ready for your narrator and editor.
               </p>
             </div>
+          </div>
+        </div>
+
+        <!-- UPGRADE C: TRANSPARENT DELIVERABLES & PACKAGE TIERS -->
+        <div class="mb-3 flex items-center justify-between">
+          <span class="font-mono text-[10px] tracking-[0.2em] text-cyanGlow uppercase">Commission Formats // Scope</span>
+          <span class="font-mono text-[10px] text-slate-500 uppercase">Custom Rates Available</span>
+        </div>
+
+        <div class="stagger-group grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Tier 1 -->
+          <div class="spotlight-card glass-panel rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-1">
+            <div>
+              <div class="font-mono text-[10px] text-slate-400 uppercase tracking-wider mb-1">Format 01</div>
+              <h3 class="text-lg font-bold text-white mb-3">Short-Form Hook Pack</h3>
+              <ul class="space-y-2 text-xs text-slate-300 mb-6">
+                <li class="flex items-start gap-2"><span class="text-cyanGlow">✓</span> <span>4 retention-engineered Shorts / Reels scripts (45–60s)</span></li>
+                <li class="flex items-start gap-2"><span class="text-cyanGlow">✓</span> <span>3-second visual scroll-stopper cue per script</span></li>
+                <li class="flex items-start gap-2"><span class="text-cyanGlow">✓</span> <span>On-screen text & B-roll pacing notes</span></li>
+              </ul>
+            </div>
+            <button data-package="Short-Form Hook Pack (4 Scripts)" class="request-rate-btn w-full py-2.5 rounded-full border border-borderDark bg-bgDark/80 font-mono text-[10px] text-cyanGlow uppercase tracking-wider hover:border-cyanGlow/60 hover:bg-cyanGlow/10 transition">
+              Request Rate Card →
+            </button>
+          </div>
+
+          <!-- Tier 2 (Featured) -->
+          <div class="spotlight-card glass-panel border-cyanGlow/40 rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-1 relative">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-mono text-[10px] text-cyanGlow font-bold uppercase tracking-wider">Most Requested</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-cyanGlow"></span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-3">YouTube Video Essay</h3>
+              <ul class="space-y-2 text-xs text-slate-200 mb-6">
+                <li class="flex items-start gap-2"><span class="text-cyanGlow">✓</span> <span>Full 10–15 min script (1,600–2,200 words)</span></li>
+                <li class="flex items-start gap-2"><span class="text-cyanGlow">✓</span> <span>3 Title variants + Thumbnail visual concept</span></li>
+                <li class="flex items-start gap-2"><span class="text-cyanGlow">✓</span> <span>Two-column VO + Editor B-roll/chart cues</span></li>
+                <li class="flex items-start gap-2"><span class="text-cyanGlow">✓</span> <span>2 rounds of collaborative revisions</span></li>
+              </ul>
+            </div>
+            <button data-package="Full YouTube Video Essay (10–15 Min)" class="request-rate-btn w-full py-2.5 rounded-full bg-cyanGlow text-bgDark font-mono text-[10px] font-bold uppercase tracking-wider hover:brightness-110 transition">
+              Request Rate Card →
+            </button>
+          </div>
+
+          <!-- Tier 3 -->
+          <div class="spotlight-card glass-panel rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-1">
+            <div>
+              <div class="font-mono text-[10px] text-slate-400 uppercase tracking-wider mb-1">Format 03</div>
+              <h3 class="text-lg font-bold text-white mb-3">Channel Growth Retainer</h3>
+              <ul class="space-y-2 text-xs text-slate-300 mb-6">
+                <li class="flex items-start gap-2"><span class="text-cyanGlow">✓</span> <span>4 full long-form documentary scripts / month</span></li>
+                <li class="flex items-start gap-2"><span class="text-cyanGlow">✓</span> <span>Weekly topic ideation & packaging matrix</span></li>
+                <li class="flex items-start gap-2"><span class="text-cyanGlow">✓</span> <span>Priority 48-hour turnaround & direct Slack/DM</span></li>
+              </ul>
+            </div>
+            <button data-package="Monthly Channel Retainer (4 Scripts)" class="request-rate-btn w-full py-2.5 rounded-full border border-borderDark bg-bgDark/80 font-mono text-[10px] text-cyanGlow uppercase tracking-wider hover:border-cyanGlow/60 hover:bg-cyanGlow/10 transition">
+              Request Rate Card →
+            </button>
           </div>
         </div>
       </section>
 
       <!-- 05 / THE CRAFT -->
       <section id="craft" data-section="craft" class="reveal-section relative pt-2">
-        <span class="hidden sm:flex absolute -left-[37px] top-3 w-2.5 h-2.5 rounded-full bg-bgDark border-2 border-cyanGlow shadow-[0_0_8px_#4ce8f4]"></span>
+        <span class="circuit-node hidden sm:flex absolute -left-[37px] top-3 w-2.5 h-2.5 rounded-full bg-bgDark border-2 border-cyanGlow"></span>
 
         <p class="font-mono text-[11px] tracking-[0.22em] text-cyanGlow uppercase mb-3">
           05 / The Craft
@@ -439,92 +712,92 @@
           The engineering brain keeps the structure sharp. The writer's heart keeps it alive.
         </p>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 border-t border-borderDark">
-          <div class="py-5 md:pr-6 border-b border-borderDark flex items-start justify-between gap-4">
+        <div class="stagger-group grid grid-cols-1 md:grid-cols-2 glass-panel rounded-2xl overflow-hidden">
+          <div class="group p-5 border-b border-borderDark/80 flex items-start justify-between gap-4 hover:bg-cyanGlow/[0.04] transition-colors">
             <div class="flex gap-4">
               <span class="font-mono text-xs text-cyanGlow pt-1">01</span>
               <div>
-                <h3 class="text-lg font-semibold text-white">Story architecture</h3>
+                <h3 class="text-lg font-semibold text-white group-hover:text-cyanGlow transition-colors">Story architecture</h3>
                 <p class="text-sm text-slate-400 mt-0.5">Finding the pulse before the plot.</p>
               </div>
             </div>
-            <span class="text-slate-500 text-sm">↗</span>
+            <span class="text-slate-500 text-sm transition-transform duration-200 group-hover:text-cyanGlow group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
           </div>
 
-          <div class="py-5 md:pl-6 md:border-l border-b border-borderDark flex items-start justify-between gap-4">
+          <div class="group p-5 md:border-l border-b border-borderDark/80 flex items-start justify-between gap-4 hover:bg-cyanGlow/[0.04] transition-colors">
             <div class="flex gap-4">
               <span class="font-mono text-xs text-cyanGlow pt-1">02</span>
               <div>
-                <h3 class="text-lg font-semibold text-white">Business & Tech Breakdowns</h3>
+                <h3 class="text-lg font-semibold text-white group-hover:text-cyanGlow transition-colors">Business & Tech Breakdowns</h3>
                 <p class="text-sm text-slate-400 mt-0.5">Turning dense balance sheets and silicon into bingeable scripts.</p>
               </div>
             </div>
-            <span class="text-slate-500 text-sm">↗</span>
+            <span class="text-slate-500 text-sm transition-transform duration-200 group-hover:text-cyanGlow group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
           </div>
 
-          <div class="py-5 md:pr-6 border-b border-borderDark flex items-start justify-between gap-4">
+          <div class="group p-5 border-b border-borderDark/80 flex items-start justify-between gap-4 hover:bg-cyanGlow/[0.04] transition-colors">
             <div class="flex gap-4">
               <span class="font-mono text-xs text-cyanGlow pt-1">03</span>
               <div>
-                <h3 class="text-lg font-semibold text-white">Scene pacing</h3>
+                <h3 class="text-lg font-semibold text-white group-hover:text-cyanGlow transition-colors">Scene pacing</h3>
                 <p class="text-sm text-slate-400 mt-0.5">Knowing when silence says more.</p>
               </div>
             </div>
-            <span class="text-slate-500 text-sm">↗</span>
+            <span class="text-slate-500 text-sm transition-transform duration-200 group-hover:text-cyanGlow group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
           </div>
 
-          <div class="py-5 md:pl-6 md:border-l border-b border-borderDark flex items-start justify-between gap-4">
+          <div class="group p-5 md:border-l border-b border-borderDark/80 flex items-start justify-between gap-4 hover:bg-cyanGlow/[0.04] transition-colors">
             <div class="flex gap-4">
               <span class="font-mono text-xs text-cyanGlow pt-1">04</span>
               <div>
-                <h3 class="text-lg font-semibold text-white">Technical logic</h3>
+                <h3 class="text-lg font-semibold text-white group-hover:text-cyanGlow transition-colors">Technical logic</h3>
                 <p class="text-sm text-slate-400 mt-0.5">Where circuits meet cinematic thinking.</p>
               </div>
             </div>
-            <span class="text-slate-500 text-sm">↗</span>
+            <span class="text-slate-500 text-sm transition-transform duration-200 group-hover:text-cyanGlow group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
           </div>
 
-          <div class="py-5 md:pr-6 border-b border-borderDark flex items-start justify-between gap-4">
+          <div class="group p-5 border-b md:border-b-0 border-borderDark/80 flex items-start justify-between gap-4 hover:bg-cyanGlow/[0.04] transition-colors">
             <div class="flex gap-4">
               <span class="font-mono text-xs text-cyanGlow pt-1">05</span>
               <div>
-                <h3 class="text-lg font-semibold text-white">Script formatting</h3>
+                <h3 class="text-lg font-semibold text-white group-hover:text-cyanGlow transition-colors">Script formatting</h3>
                 <p class="text-sm text-slate-400 mt-0.5">Making the page play in your head.</p>
               </div>
             </div>
-            <span class="text-slate-500 text-sm">↗</span>
+            <span class="text-slate-500 text-sm transition-transform duration-200 group-hover:text-cyanGlow group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
           </div>
 
-          <div class="py-5 md:pl-6 md:border-l border-b border-borderDark flex items-start justify-between gap-4">
+          <div class="group p-5 md:border-l border-borderDark/80 flex items-start justify-between gap-4 hover:bg-cyanGlow/[0.04] transition-colors">
             <div class="flex gap-4">
               <span class="font-mono text-xs text-cyanGlow pt-1">06</span>
               <div>
-                <h3 class="text-lg font-semibold text-white">World building</h3>
+                <h3 class="text-lg font-semibold text-white group-hover:text-cyanGlow transition-colors">World building</h3>
                 <p class="text-sm text-slate-400 mt-0.5">Designing places people remember.</p>
               </div>
             </div>
-            <span class="text-slate-500 text-sm">↗</span>
+            <span class="text-slate-500 text-sm transition-transform duration-200 group-hover:text-cyanGlow group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
           </div>
         </div>
       </section>
 
-      <!-- 06 / CONTACT CARD -->
+      <!-- 06 / CONTACT CARD (UPGRADE B: ZERO-RISK FREE 45S HOOK AUDIT OFFER) -->
       <section id="contact" data-section="contact" class="reveal-section relative pt-2">
-        <span class="hidden sm:flex absolute -left-[37px] top-6 w-2.5 h-2.5 rounded-full bg-bgDark border-2 border-cyanGlow shadow-[0_0_8px_#4ce8f4]"></span>
+        <span class="circuit-node hidden sm:flex absolute -left-[37px] top-6 w-2.5 h-2.5 rounded-full bg-bgDark border-2 border-cyanGlow"></span>
 
-        <div class="spotlight-card border border-borderDark rounded-3xl p-7 sm:p-10 shadow-2xl">
-          <div class="inline-flex items-center gap-2 border border-borderDark bg-[#0e1722] rounded-full px-3.5 py-1.5 mb-6">
+        <div class="spotlight-card glass-panel border-cyanGlow/30 rounded-3xl p-7 sm:p-10">
+          <div class="inline-flex items-center gap-2 border border-cyanGlow/30 bg-cyanGlow/10 rounded-full px-3.5 py-1.5 mb-6">
             <span class="w-2 h-2 rounded-full bg-cyanGlow animate-pulse"></span>
-            <span class="font-mono text-[10px] tracking-[0.2em] text-slate-300 uppercase">Open For Commissions & Collabs</span>
+            <span class="font-mono text-[10px] tracking-[0.2em] text-cyanGlow uppercase">Zero-Risk Test Drive • 2 Slots Open</span>
           </div>
 
           <h2 class="text-3xl sm:text-4xl font-bold leading-tight mb-4">
-            <span class="text-white block">Got a story</span>
-            <span class="text-cyanGlow block">worth chasing?</span>
+            <span class="text-white block">Test my pen</span>
+            <span class="text-cyanGlow block">before you pay a rupee.</span>
           </h2>
 
-          <p class="text-slate-400 text-base leading-relaxed mb-8 max-w-xl">
-            Need a high-retention YouTube video essay, a brand documentary, or an original screenplay? Send a signal.
+          <p class="text-slate-300 text-base leading-relaxed mb-8 max-w-xl">
+            Send me your next video topic or draft intro—I’ll write a custom <strong class="text-white">45-second cold open hook + 3 high-CTR title angles for free</strong>. If it doesn’t beat your current intro, you owe me nothing.
           </p>
 
           <!-- Direct Contact Info -->
@@ -545,15 +818,15 @@
           </div>
 
           <div class="flex flex-wrap gap-3 mb-8">
-            <button id="copyEmailBtn" class="inline-flex items-center gap-2 border border-borderDark bg-[#0e1722] text-slate-200 font-mono text-xs font-medium tracking-wider uppercase px-5 py-3 rounded-full hover:border-cyanGlow/50 transition">
-              <span>❐</span> <span id="copyText">Copy Email</span>
+            <button id="openNoteModal" class="magnetic-btn inline-flex items-center gap-2 bg-cyanGlow text-bgDark font-mono text-xs font-bold tracking-wider uppercase px-6 py-3.5 rounded-full hover:brightness-110 shadow-[0_0_24px_rgba(76,232,244,0.3)] transition">
+              <span>⚡</span> Claim Free 45s Hook
             </button>
-            <button id="openNoteModal" class="inline-flex items-center gap-2 bg-cyanGlow text-bgDark font-mono text-xs font-bold tracking-wider uppercase px-5 py-3 rounded-full hover:brightness-110 transition">
-              <span>✉</span> Send A Note
+            <button id="copyEmailBtn" class="magnetic-btn inline-flex items-center gap-2 border border-borderDark bg-bgDark/75 text-slate-200 font-mono text-xs font-medium tracking-wider uppercase px-5 py-3.5 rounded-full hover:border-cyanGlow/50 transition">
+              <span>❐</span> <span id="copyText">Copy Email</span>
             </button>
           </div>
 
-          <div class="pt-5 border-t border-borderDark flex items-center justify-between">
+          <div class="pt-5 border-t border-borderDark/80 flex items-center justify-between">
             <span class="font-mono text-[10px] tracking-[0.2em] text-slate-500 uppercase">Find The Signal</span>
             <div class="flex items-center gap-5 font-mono text-xs text-slate-400">
               <a href="mailto:charanbathuka1609@gmail.com" title="Email" class="hover:text-cyanGlow transition">@</a>
@@ -575,17 +848,17 @@
 
   </main>
 
-  <!-- UNIVERSAL SCRIPT & CASE STUDY READER MODAL (WITH TELEPROMPTER & PRINT MODES) -->
-  <div id="sceneModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-    <div id="modalDialogBox" class="bg-[#090f16] border border-cyanGlow/35 rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden relative">
+  <!-- UNIVERSAL SCRIPT & CASE STUDY READER MODAL (WITH PACKAGING BLUEPRINT, TELEPROMPTER & PRINT MODES) -->
+  <div id="sceneModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="modal-backdrop fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+    <div id="modalDialogBox" class="modal-dialog glass-panel border-cyanGlow/35 rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden relative">
       
       <!-- Live Reading Progress Bar -->
-      <div class="w-full h-[3px] bg-bgDark no-print">
-        <div id="readProgressBar" class="h-full bg-cyanGlow transition-all duration-100" style="width: 0%"></div>
+      <div class="w-full h-[3px] bg-bgDark/80 no-print">
+        <div id="readProgressBar" class="h-full bg-cyanGlow shadow-[0_0_8px_#4ce8f4] transition-all duration-100" style="width: 0%"></div>
       </div>
 
       <!-- Modal Top Header -->
-      <div class="px-5 sm:px-6 py-3.5 border-b border-borderDark flex items-center justify-between bg-[#0c141e] gap-2 no-print">
+      <div class="px-5 sm:px-6 py-3.5 border-b border-borderDark/80 flex items-center justify-between bg-[#0a121c]/90 gap-2 no-print">
         <div class="flex items-center gap-2 sm:gap-3 min-w-0">
           <span id="modalTag" class="font-mono text-xs font-bold text-cyanGlow uppercase tracking-widest truncate">01 / Drama</span>
           <span class="text-slate-600">•</span>
@@ -614,27 +887,40 @@
           <h3 id="modalTitle" class="text-2xl sm:text-3xl font-bold text-white mb-2">Title</h3>
           <p id="modalLogline" class="text-sm italic text-cyanGlow/90 leading-relaxed mb-4"></p>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-block bg-bgDark border border-borderDark rounded-lg px-3 py-1 font-mono text-[10px] text-slate-400 uppercase tracking-wider" id="modalSlug">INT. LOCATION — TIME</span>
-            <span class="inline-block bg-bgDark border border-borderDark rounded-lg px-3 py-1 font-mono text-[10px] text-cyanGlow uppercase tracking-wider" id="modalModeBadge">MODE: DIRECTOR'S CUT</span>
+            <span class="inline-block bg-bgDark/80 border border-borderDark rounded-lg px-3 py-1 font-mono text-[10px] text-slate-400 uppercase tracking-wider" id="modalSlug">INT. LOCATION — TIME</span>
+            <span class="inline-block bg-bgDark/80 border border-borderDark rounded-lg px-3 py-1 font-mono text-[10px] text-cyanGlow uppercase tracking-wider" id="modalModeBadge">MODE: DIRECTOR'S CUT</span>
+          </div>
+        </div>
+
+        <!-- Packaging & Retention Blueprint Box (Auto-injected for Case Studies) -->
+        <div id="modalPackagingBox" class="hidden bg-bgDark/85 border border-cyanGlow/25 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[10px] font-bold text-cyanGlow uppercase tracking-widest">Packaging & CTR Blueprint</span>
+            <span id="modalPacingSpec" class="font-mono text-[10px] text-slate-400">148 WPM • 75s Interrupts</span>
+          </div>
+          <div class="space-y-1.5" id="modalTitleVariants"></div>
+          <div class="pt-2 border-t border-borderDark/80">
+            <span class="font-mono text-[9px] text-slate-400 uppercase tracking-wider block mb-0.5">Thumbnail Visual Concept</span>
+            <p id="modalThumbnailNote" class="text-xs text-slate-200 leading-relaxed"></p>
           </div>
         </div>
 
         <div id="modalStoryBody" class="space-y-4 text-slate-200 text-sm sm:text-base leading-relaxed pt-2"></div>
 
         <!-- In-Modal Commission CTA -->
-        <div class="pt-6 mt-6 border-t border-borderDark flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#0d151f]/80 p-4 rounded-2xl no-print">
+        <div class="pt-6 mt-6 border-t border-borderDark/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-bgDark/75 p-4 rounded-2xl no-print">
           <div>
             <p class="font-mono text-[10px] text-cyanGlow uppercase tracking-widest">Like this pacing & structure?</p>
-            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Commission an original script or breakdown for your channel.</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Get a free 45-second cold open hook written for your channel.</p>
           </div>
-          <button id="commissionSimilarBtn" class="bg-cyanGlow text-bgDark font-mono text-[11px] font-bold uppercase tracking-wider px-4 py-2.5 rounded-full hover:brightness-110 transition whitespace-nowrap">
-            Pitch Similar Script →
+          <button id="commissionSimilarBtn" class="magnetic-btn bg-cyanGlow text-bgDark font-mono text-[11px] font-bold uppercase tracking-wider px-4 py-2.5 rounded-full hover:brightness-110 transition whitespace-nowrap">
+            Claim Free Hook →
           </button>
         </div>
       </div>
 
       <!-- Modal Footer Navigation -->
-      <div class="px-6 py-3.5 border-t border-borderDark bg-[#0c141e] flex items-center justify-between no-print">
+      <div class="px-6 py-3.5 border-t border-borderDark/80 bg-[#0a121c]/90 flex items-center justify-between no-print">
         <button id="prevStoryBtn" class="font-mono text-xs text-slate-400 hover:text-cyanGlow uppercase tracking-wider transition">
           ← Prev
         </button>
@@ -646,32 +932,33 @@
     </div>
   </div>
 
-  <!-- SEND A NOTE MODAL -->
-  <div id="noteModal" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#0b1219] border border-borderDark rounded-2xl max-w-md w-full p-6 shadow-2xl">
-      <div class="flex items-center justify-between mb-4">
+  <!-- SEND A NOTE / CLAIM HOOK MODAL -->
+  <div id="noteModal" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle" class="modal-backdrop fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="modal-dialog glass-panel border-cyanGlow/30 rounded-3xl max-w-md w-full p-6 sm:p-7">
+      <div class="flex items-center justify-between mb-5">
         <span id="noteModalTitle" class="font-mono text-xs text-cyanGlow uppercase tracking-widest">Transmit Signal</span>
-        <button id="closeNoteModal" aria-label="Close Contact Form" class="text-slate-400 hover:text-white font-mono text-sm">✕</button>
+        <button id="closeNoteModal" aria-label="Close Contact Form" class="w-7 h-7 rounded-full border border-borderDark flex items-center justify-center text-slate-400 hover:text-white font-mono text-xs">✕</button>
       </div>
       <form id="noteForm" class="space-y-4">
         <div>
-          <label class="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1">Your Name</label>
-          <input type="text" required placeholder="Alex" class="w-full bg-bgDark border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyanGlow" />
+          <label class="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1.5">Your Name / Channel</label>
+          <input type="text" required placeholder="Alex / Tech channel" class="w-full bg-bgDark/80 border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyanGlow transition" />
         </div>
         <div>
-          <label class="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1">Project Type</label>
-          <select id="projectType" class="w-full bg-bgDark border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyanGlow">
-            <option value="YouTube Business / Tech Case Study">YouTube Business / Tech Case Study</option>
+          <label class="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1.5">Request Type</label>
+          <select id="projectType" class="w-full bg-bgDark/80 border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyanGlow transition">
+            <option value="Free 45-Second Cold Open Hook Audit">Free 45-Second Cold Open Hook Audit</option>
+            <option value="YouTube Business / Tech Case Study">Full YouTube Video Essay (10–15 Min)</option>
+            <option value="Short-Form Hook Pack (4 Scripts)">Short-Form Hook Pack (4 Scripts)</option>
+            <option value="Monthly Channel Retainer (4 Scripts)">Monthly Channel Retainer (4 Scripts)</option>
             <option value="Short Film / Screenplay">Short Film / Screenplay</option>
-            <option value="Brand Documentary / Ad Script">Brand Documentary / Ad Script</option>
-            <option value="Creative Collaboration">Creative Collaboration</option>
           </select>
         </div>
         <div>
-          <label class="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1">Premise / Brief</label>
-          <textarea id="projectBrief" rows="3" required placeholder="Tell me about the video, runtime, or idea..." class="w-full bg-bgDark border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyanGlow"></textarea>
+          <label class="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1.5">Video Topic / Premise</label>
+          <textarea id="projectBrief" rows="3" required placeholder="Drop your upcoming video topic or link—I'll reply with your custom 45s hook..." class="w-full bg-bgDark/80 border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyanGlow transition"></textarea>
         </div>
-        <button type="submit" class="w-full bg-cyanGlow text-bgDark font-mono text-xs font-bold uppercase tracking-wider py-3 rounded-full hover:brightness-110 transition">
+        <button type="submit" class="magnetic-btn w-full bg-cyanGlow text-bgDark font-mono text-xs font-bold uppercase tracking-wider py-3.5 rounded-full hover:brightness-110 shadow-[0_0_20px_rgba(76,232,244,0.25)] transition">
           Open In Email Client →
         </button>
       </form>
@@ -679,6 +966,36 @@
   </div>
 
   <script>
+    // ==========================================
+    // 0. VIEW TRANSITIONS & MODAL HELPERS
+    // ==========================================
+    function smoothDOMUpdate(updateCallback) {
+      if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        updateCallback();
+        return;
+      }
+      document.startViewTransition(() => {
+        updateCallback();
+      });
+    }
+
+    function openAnimatedModal(backdropEl) {
+      backdropEl.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          backdropEl.classList.add("is-open");
+        });
+      });
+    }
+
+    function closeAnimatedModal(backdropEl, onAfterClose) {
+      backdropEl.classList.remove("is-open");
+      setTimeout(() => {
+        backdropEl.classList.add("hidden");
+        if (onAfterClose) onAfterClose();
+      }, 260);
+    }
+
     // ==========================================
     // 1. NARRATIVE STORY WORLDS DATA
     // ==========================================
@@ -776,7 +1093,7 @@
     ];
 
     // ==========================================
-    // 2. PRODUCTION-READY CASE STUDY SCRIPTS DATA
+    // 2. PRODUCTION-READY CASE STUDY SCRIPTS DATA (WITH PACKAGING BLUEPRINTS)
     // ==========================================
     const caseStudies = [
       {
@@ -784,7 +1101,14 @@
         num: "CS-01",
         genre: "AI & Deep Tech",
         readTime: "5 MIN SCRIPT • ~12 MIN VIDEO",
+        pacingSpec: "148 WPM • Pattern Interrupt Every 75s",
         beats: ["00:00 Transformer Hook", "05:40 Search Dilemma", "08:10 4-Layer TPU Moat"],
+        titleVariants: [
+          { angle: "Curiosity Gap", text: "The ‘T’ in ChatGPT Was Invented by Google (Why They Let OpenAI Go First)" },
+          { angle: "Contrarian", text: "Wall Street Declared Google Dead in AI. They Missed a 4-Layer Trap." },
+          { angle: "Data-Driven", text: "How Google’s $0 NVIDIA Tax & Custom TPUs Quietly Won the AI Stack" }
+        ],
+        thumbnailConcept: "Split frame: Left shows the ‘T’ in ChatGPT glowing green with a Google circuit trace feeding into it; Right shows a custom TPU silicon wafer with bold 3-word text: ‘THEY BUILT IT’.",
         title: "The Silicon Stack: How Google Built AI, Lost the Spotlight, and Weaponized Vertical Integration",
         hookPreview: "“Google literally invented the Transformer architecture in 2017—yet when OpenAI launched ChatGPT, Wall Street declared Google dead. That narrative missed one massive engineering reality...”",
         logline: "From Google Brain’s 2017 Transformer breakthrough to custom TPUs, subsea cables, and Gemini—why Google owns the entire AI assembly line.",
@@ -817,7 +1141,14 @@
         num: "CS-02",
         genre: "Quick Commerce & Unit Economics",
         readTime: "6 MIN SCRIPT • ~14 MIN VIDEO",
+        pacingSpec: "152 WPM • Visual Chart Callouts Every 60s",
         beats: ["00:00 10-Min Paradox", "05:10 Dark Store Math", "08:00 Blinkit vs Zepto"],
+        titleVariants: [
+          { angle: "Data-Driven", text: "Why Zepto Lost ₹1,248 Crore Delivering Groceries in 10 Minutes" },
+          { angle: "Curiosity Gap", text: "The Brutal Dark Store Math Behind 10-Minute Delivery Apps" },
+          { angle: "Contrarian", text: "Quick Commerce Isn’t a Grocery Business—It’s a Real Estate Trap" }
+        ],
+        thumbnailConcept: "High-contrast grocery bag with a glowing red digital stopwatch stuck at ‘09:59’ beside a downward-pointing ‘-₹1,248 Cr’ ledger chart. Text: ‘10-MIN TRAP’.",
         title: "The 10-Minute Trap: Inside Quick Commerce Fixed Costs & Why Zepto Is Still Burning Cash",
         hookPreview: "“Zepto crossed a $5 billion valuation delivering coriander in 10 minutes—yet still posted over ₹1,200 crore in annual losses. The answer lies in a ruthless tug-of-war inside 3,000 sq. ft. dark stores...”",
         logline: "A forensic breakdown of dark store economics, Blinkit & Swiggy Instamart’s numbers, and the brutal math behind 10-minute delivery.",
@@ -851,7 +1182,14 @@
         num: "CS-03",
         genre: "Brand Strategy & Business Model",
         readTime: "5 MIN SCRIPT • ~11 MIN VIDEO",
+        pacingSpec: "150 WPM • High-Energy Storytelling Beats",
         beats: ["00:00 Edge-of-Space Stunt", "04:45 9-Cent Can Margin", "07:50 Media House IP"],
+        titleVariants: [
+          { angle: "Curiosity Gap", text: "Red Bull Makes €10.5 Billion a Year—And Owns Zero Factories" },
+          { angle: "Data-Driven", text: "Inside Red Bull’s 9-Cent Can & 70% Gross Margin Money Machine" },
+          { angle: "Contrarian", text: "Red Bull Isn’t an Energy Drink Company. It’s a Media Monopoly." }
+        ],
+        thumbnailConcept: "Single silver-blue Red Bull can on a stark dark background with an X-ray price tag pointing to it: ‘COST: $0.09 | SOLD: $3.50’. Bold text: ‘ZERO FACTORIES’.",
         title: "Wings Without Factories: How Red Bull Built a $11B Money-Printing Machine",
         hookPreview: "“Red Bull sells over 12 billion cans a year and generates €10.5B in revenue—yet here is the wildest secret in corporate history: Red Bull doesn’t own a single factory...”",
         logline: "From a Thai truck-driver tonic to jumping out of the stratosphere—how Red Bull outsourced manufacturing and became a media empire that happens to sell cans.",
@@ -882,7 +1220,14 @@
         num: "CS-04",
         genre: "Semiconductors & Monopolies",
         readTime: "4 MIN SCRIPT • ~10 MIN VIDEO",
+        pacingSpec: "145 WPM • Crisp Analogy-Driven Pacing",
         beats: ["00:00 85% GPU Monopoly", "02:30 2006 CUDA Gamble", "05:15 Developer Lock-In"],
+        titleVariants: [
+          { angle: "Contrarian", text: "Why $100B Couldn’t Break NVIDIA’s AI Monopoly (It’s Not the Chips)" },
+          { angle: "Curiosity Gap", text: "The 2006 Software Trap That Locked Every AI Company Into NVIDIA" },
+          { angle: "Data-Driven", text: "How 4 Lines of 2006 Code Built a $3 Trillion Silicon Moat" }
+        ],
+        thumbnailConcept: "An NVIDIA GPU chip wrapped in glowing green digital padlocks labeled ‘CUDA 2006’, while Microsoft/Google/Meta logos try to pull it apart. Text: ‘THE 18-YEAR TRAP’.",
         title: "The CUDA Trap: How a Gaming Chip Company Locked Down the Entire AI Economy",
         hookPreview: "“Every tech giant on Earth has hundreds of billions of dollars to escape NVIDIA—yet NVIDIA still controls over 85% of AI chips. Why? Because its real monopoly isn’t silicon...”",
         logline: "Why AMD and Intel couldn't beat NVIDIA even with fast chips—the 18-year software moat that turned GPUs into $3 trillion gold.",
@@ -940,7 +1285,7 @@
         const dynamicAmp = (h * 0.28) + (scrollVelocity * 0.35 * dpr);
         for (let x = 0; x < w; x++) {
           const normX = x / w;
-          const envelope = Math.sin(normX * Math.PI); // taper ends smoothly
+          const envelope = Math.sin(normX * Math.PI);
           const wave =
             Math.sin(normX * 14 + phase) * 0.65 +
             Math.sin(normX * 29 - phase * 1.4) * 0.35;
@@ -958,10 +1303,12 @@
     }
 
     // ==========================================
-    // 4. SPOTLIGHT MOUSE TRACKING & SCROLL TELEMETRY
+    // 4. SCROLL-LINKED MOTION & MICRO-INTERACTIONS
     // ==========================================
     function attachSpotlights() {
       document.querySelectorAll(".spotlight-card").forEach(card => {
+        if (card.dataset.spotlightBound) return;
+        card.dataset.spotlightBound = "true";
         card.addEventListener("mousemove", (e) => {
           const rect = card.getBoundingClientRect();
           card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
@@ -970,22 +1317,63 @@
       });
     }
 
+    function attachMagneticButtons() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll(".magnetic-btn").forEach(btn => {
+        if (btn.dataset.magneticBound) return;
+        btn.dataset.magneticBound = "true";
+        btn.addEventListener("mousemove", (e) => {
+          const rect = btn.getBoundingClientRect();
+          const relX = e.clientX - rect.left - rect.width / 2;
+          const relY = e.clientY - rect.top - rect.height / 2;
+          btn.style.transform = `translate3d(${relX * 0.18}px, ${relY * 0.22}px, 0)`;
+        });
+        btn.addEventListener("mouseleave", () => {
+          btn.style.transform = "translate3d(0, 0, 0)";
+        });
+      });
+    }
+
+    // Single rAF Loop Driving CSS Custom Properties + SMPTE Timecode
     const globalScrollBar = document.getElementById("globalScrollBar");
     const navTimecode = document.getElementById("navTimecode");
-    window.addEventListener("scroll", () => {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
-      globalScrollBar.style.width = `${pct}%`;
+    let scrollTicking = false;
 
-      // Convert scroll percentage into a 14:00:00 SMPTE film timecode
-      const totalFrames = Math.floor((pct / 100) * 14 * 60 * 24);
-      const mins = String(Math.floor(totalFrames / (60 * 24))).padStart(2, "0");
-      const secs = String(Math.floor((totalFrames / 24) % 60)).padStart(2, "0");
-      const frames = String(totalFrames % 24).padStart(2, "0");
-      if (navTimecode) navTimecode.textContent = `TC 00:${mins}:${secs}:${frames}`;
+    window.addEventListener("scroll", () => {
+      if (!scrollTicking) {
+        requestAnimationFrame(() => {
+          const scrollY = window.scrollY;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+          const pct = progress * 100;
+
+          document.documentElement.style.setProperty("--scroll-y", `${scrollY}px`);
+          document.documentElement.style.setProperty("--scroll-progress", progress.toFixed(4));
+          globalScrollBar.style.width = `${pct}%`;
+
+          const totalFrames = Math.floor(progress * 14 * 60 * 24);
+          const mins = String(Math.floor(totalFrames / (60 * 24))).padStart(2, "0");
+          const secs = String(Math.floor((totalFrames / 24) % 60)).padStart(2, "0");
+          const frames = String(totalFrames % 24).padStart(2, "0");
+          if (navTimecode) navTimecode.textContent = `TC 00:${mins}:${secs}:${frames}`;
+
+          scrollTicking = false;
+        });
+        scrollTicking = true;
+      }
     }, { passive: true });
 
-    // Reveal sections & highlight active nav link on scroll
+    // Stagger Children Setup + IntersectionObserver
+    function applyStaggerGroups() {
+      document.querySelectorAll(".stagger-group").forEach(group => {
+        [...group.children].forEach((child, index) => {
+          child.classList.add("reveal-item");
+          child.style.setProperty("--stagger", index);
+        });
+      });
+    }
+    applyStaggerGroups();
+
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -1000,12 +1388,56 @@
           });
         }
       });
-    }, { threshold: 0.14 });
+    }, { threshold: 0.12 });
 
     document.querySelectorAll(".reveal-section").forEach(sec => revealObserver.observe(sec));
 
     // ==========================================
-    // 5. RENDER CARDS & GENRE FILTERING
+    // 4B. LIVE HOOK SURGERY TOGGLE (UPGRADE D)
+    // ==========================================
+    const hookTabWeak = document.getElementById("hookTabWeak");
+    const hookTabStrong = document.getElementById("hookTabStrong");
+    const hookDemoBadge = document.getElementById("hookDemoBadge");
+    const hookDemoDropoff = document.getElementById("hookDemoDropoff");
+    const hookDemoScript = document.getElementById("hookDemoScript");
+    const hookDemoNote = document.getElementById("hookDemoNote");
+
+    hookTabWeak.addEventListener("click", () => {
+      smoothDOMUpdate(() => {
+        hookTabWeak.classList.add("bg-rose-500/20", "text-rose-300", "font-bold", "border", "border-rose-500/40");
+        hookTabWeak.classList.remove("text-slate-400");
+        hookTabStrong.classList.remove("bg-cyanGlow", "text-bgDark", "font-bold", "shadow-[0_0_12px_rgba(76,232,244,0.3)]");
+        hookTabStrong.classList.add("text-slate-400");
+
+        hookDemoBadge.className = "font-mono text-[10px] px-2.5 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30 uppercase tracking-wider";
+        hookDemoBadge.textContent = "LOW RETENTION • SLOW EXPOSITION";
+        hookDemoDropoff.className = "font-mono text-[10px] text-rose-400 uppercase tracking-wider";
+        hookDemoDropoff.textContent = "Est. 30s Hold: ~38% (High Drop-off)";
+        hookDemoScript.className = "text-sm sm:text-base text-slate-300 leading-relaxed font-normal bg-bgDark/65 border-l-2 border-rose-500/60 p-4 rounded-r-xl";
+        hookDemoScript.textContent = "“Hey guys, welcome back to the channel! Today we’re going to talk about Google and artificial intelligence. Google was founded in 1998 as a search engine, and over the years they’ve acquired many companies like DeepMind...”";
+        hookDemoNote.innerHTML = `<span class="text-rose-400 font-bold">WHY VIEWERS CLICK AWAY:</span> Starts with throat-clearing and a Wikipedia timeline from 1998—giving zero reason to care in the first 10 seconds.`;
+      });
+    });
+
+    hookTabStrong.addEventListener("click", () => {
+      smoothDOMUpdate(() => {
+        hookTabStrong.classList.add("bg-cyanGlow", "text-bgDark", "font-bold", "shadow-[0_0_12px_rgba(76,232,244,0.3)]");
+        hookTabStrong.classList.remove("text-slate-400");
+        hookTabWeak.classList.remove("bg-rose-500/20", "text-rose-300", "font-bold", "border", "border-rose-500/40");
+        hookTabWeak.classList.add("text-slate-400");
+
+        hookDemoBadge.className = "font-mono text-[10px] px-2.5 py-0.5 rounded bg-cyanGlow/15 text-cyanGlow border border-cyanGlow/30 uppercase tracking-wider";
+        hookDemoBadge.textContent = "HIGH RETENTION • CURIOSITY GAP + PARADOX";
+        hookDemoDropoff.className = "font-mono text-[10px] text-emerald-400 uppercase tracking-wider";
+        hookDemoDropoff.textContent = "Est. 30s Hold: ~74%+";
+        hookDemoScript.className = "text-sm sm:text-base text-white leading-relaxed font-normal bg-bgDark/65 border-l-2 border-cyanGlow p-4 rounded-r-xl";
+        hookDemoScript.textContent = "“In June 2017, eight researchers inside Google published a 15-page paper titled ‘Attention Is All You Need.’ Look closely at the ‘T’ in ChatGPT—it stands for Transformer. Google literally invented the architecture that sparked the AI revolution. Yet five years later, when OpenAI launched ChatGPT, Wall Street declared Google dead...”";
+        hookDemoNote.innerHTML = `<span class="text-cyanGlow font-bold">WHY IT WORKS:</span> Opens with a hidden Easter egg (‘T’ in ChatGPT), establishes immediate stakes, and sets up an unresolved contradiction within 14 seconds.`;
+      });
+    });
+
+    // ==========================================
+    // 5. RENDER CARDS & VIEW-TRANSITION FILTERING
     // ==========================================
     let activeList = stories;
     let currentIndex = 0;
@@ -1018,26 +1450,27 @@
         ? stories
         : stories.filter(s => s.genre.toLowerCase() === filterGenre.toLowerCase());
 
-      filtered.forEach((story) => {
+      filtered.forEach((story, idx) => {
         const originalIdx = stories.findIndex(s => s.id === story.id);
         const card = document.createElement("div");
         card.onclick = () => openScript(stories, originalIdx);
         card.setAttribute("tabindex", "0");
         card.setAttribute("role", "button");
+        card.style.setProperty("--stagger", idx);
         card.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openScript(stories, originalIdx); } };
-        card.className = `spotlight-card border border-borderDark rounded-3xl p-6 sm:p-7 transition duration-300 hover:border-cyanGlow/50 hover:-translate-y-0.5 cursor-pointer group flex flex-col justify-between focus:outline-none focus:border-cyanGlow`;
+        card.className = `reveal-item is-visible spotlight-card glass-panel rounded-3xl p-6 sm:p-7 hover:border-cyanGlow/50 hover:-translate-y-1 cursor-pointer group flex flex-col justify-between focus:outline-none focus:border-cyanGlow`;
         card.innerHTML = `
           <div>
             <div class="flex items-center justify-between mb-5">
               <span class="font-mono text-xs text-cyanGlow tracking-wider">${story.num} / ${story.genre}</span>
-              <span class="w-9 h-9 rounded-xl border border-borderDark bg-bgDark/70 flex items-center justify-center font-mono text-xs text-cyanGlow group-hover:border-cyanGlow/40 transition">${story.icon}</span>
+              <span class="w-9 h-9 rounded-xl border border-borderDark/80 bg-bgDark/75 flex items-center justify-center font-mono text-xs text-cyanGlow group-hover:border-cyanGlow/40 group-hover:scale-105 transition">${story.icon}</span>
             </div>
-            <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-cyanGlow transition">${story.title}</h3>
+            <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-cyanGlow transition-colors">${story.title}</h3>
             <p class="text-slate-300 text-sm leading-relaxed mb-7">${story.logline}</p>
           </div>
           <div class="pt-4 border-t border-borderDark/80 flex items-center justify-between gap-2">
             <span class="font-mono text-[10px] tracking-[0.14em] text-slate-400 uppercase truncate">${story.slug}</span>
-            <span class="font-mono text-[11px] font-semibold tracking-wider text-cyanGlow uppercase whitespace-nowrap group-hover:underline">
+            <span class="font-mono text-[11px] font-semibold tracking-wider text-cyanGlow uppercase whitespace-nowrap group-hover:translate-x-0.5 transition-transform">
               Read Story ↗
             </span>
           </div>
@@ -1048,41 +1481,55 @@
     }
     renderStories("ALL");
 
-    // Genre Filter Click Handlers
+    // Genre Filter Click Handlers with View Transitions API
     document.querySelectorAll(".genre-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".genre-btn").forEach(b => {
-          b.classList.remove("bg-cyanGlow", "text-bgDark", "font-bold");
-          b.classList.add("border", "border-borderDark", "bg-cardDark", "text-slate-300");
+        const genre = btn.getAttribute("data-genre");
+        smoothDOMUpdate(() => {
+          document.querySelectorAll(".genre-btn").forEach(b => {
+            b.classList.remove("bg-cyanGlow", "text-bgDark", "font-bold", "shadow-[0_0_16px_rgba(76,232,244,0.28)]");
+            b.classList.add("glass-panel", "text-slate-300");
+          });
+          btn.classList.add("bg-cyanGlow", "text-bgDark", "font-bold", "shadow-[0_0_16px_rgba(76,232,244,0.28)]");
+          btn.classList.remove("glass-panel", "text-slate-300");
+          renderStories(genre);
         });
-        btn.classList.add("bg-cyanGlow", "text-bgDark", "font-bold");
-        btn.classList.remove("border", "border-borderDark", "bg-cardDark", "text-slate-300");
-        renderStories(btn.getAttribute("data-genre"));
       });
     });
 
-    // Render Production Case Study Cards (with Hook Preview + Retention Beat Strip)
+    // Render Production Case Study Cards (UPGRADE A: PACKAGING BLUEPRINTS INTEGRATED)
     const caseStudiesList = document.getElementById("caseStudiesList");
     caseStudies.forEach((cs, idx) => {
       const card = document.createElement("div");
       card.onclick = () => openScript(caseStudies, idx);
       card.setAttribute("tabindex", "0");
       card.setAttribute("role", "button");
+      card.style.setProperty("--stagger", idx);
       card.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openScript(caseStudies, idx); } };
-      card.className = `spotlight-card border border-borderDark rounded-3xl p-6 sm:p-7 transition duration-300 hover:border-cyanGlow/60 hover:-translate-y-0.5 cursor-pointer group focus:outline-none focus:border-cyanGlow`;
+      card.className = `reveal-item spotlight-card glass-panel rounded-3xl p-6 sm:p-7 hover:border-cyanGlow/60 hover:-translate-y-1 cursor-pointer group focus:outline-none focus:border-cyanGlow`;
 
       const beatPills = cs.beats.map(b =>
-        `<span class="font-mono text-[9px] text-slate-300 bg-[#0d1722] border border-borderDark px-2 py-0.5 rounded">${b}</span>`
+        `<span class="font-mono text-[9px] text-slate-300 bg-bgDark/80 border border-borderDark/80 px-2 py-0.5 rounded">${b}</span>`
       ).join('<span class="text-slate-600 font-mono text-[10px]">→</span>');
 
+      const titleOptionsHtml = cs.titleVariants.map(tv =>
+        `<div class="flex items-baseline gap-2 text-xs">
+          <span class="font-mono text-[9px] text-cyanGlow uppercase shrink-0">[${tv.angle}]</span>
+          <span class="text-slate-200 truncate">${tv.text}</span>
+        </div>`
+      ).join("");
+
       card.innerHTML = `
-        <div class="flex items-center justify-between gap-2 mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <span class="font-mono text-xs font-bold text-cyanGlow tracking-wider">${cs.num} • ${cs.genre}</span>
-          <span class="font-mono text-[10px] bg-bgDark border border-borderDark text-slate-300 px-2.5 py-1 rounded-full uppercase">
-            ${cs.readTime.split('•')[1] || 'FULL SCRIPT'}
-          </span>
+          <div class="flex items-center gap-2">
+            <span class="hidden sm:inline-block font-mono text-[9px] text-slate-400 uppercase">${cs.pacingSpec}</span>
+            <span class="font-mono text-[10px] bg-bgDark/80 border border-borderDark text-slate-300 px-2.5 py-1 rounded-full uppercase">
+              ${cs.readTime.split('•')[1] || 'FULL SCRIPT'}
+            </span>
+          </div>
         </div>
-        <h3 class="text-xl sm:text-2xl font-bold text-white leading-snug mb-3 group-hover:text-cyanGlow transition">${cs.title}</h3>
+        <h3 class="text-xl sm:text-2xl font-bold text-white leading-snug mb-3 group-hover:text-cyanGlow transition-colors">${cs.title}</h3>
         <p class="text-slate-300 text-sm leading-relaxed mb-4">${cs.logline}</p>
 
         <!-- Retention Beat Architecture -->
@@ -1090,25 +1537,41 @@
           ${beatPills}
         </div>
 
+        <!-- Packaging & Thumbnail Concept Box -->
+        <div class="bg-[#070d14]/90 border border-borderDark/90 rounded-2xl p-3.5 mb-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[9px] font-bold text-cyanGlow uppercase tracking-widest">Packaging Blueprint • 3 CTR Title Angles</span>
+          </div>
+          <div class="space-y-1">
+            ${titleOptionsHtml}
+          </div>
+          <div class="pt-1.5 border-t border-borderDark/70 text-[11px] text-slate-400">
+            <span class="font-mono text-[9px] text-amberAccent uppercase mr-1">Thumbnail Concept:</span>
+            <span>${cs.thumbnailConcept}</span>
+          </div>
+        </div>
+
         <!-- Opening Hook Preview -->
-        <div class="bg-bgDark/85 border-l-2 border-cyanGlow/70 px-3.5 py-2.5 rounded-r-xl mb-6">
-          <span class="block font-mono text-[9px] text-cyanGlow uppercase tracking-widest mb-1">Opening Hook Preview</span>
+        <div class="bg-bgDark/80 border-l-2 border-cyanGlow/70 px-3.5 py-2.5 rounded-r-xl mb-6">
+          <span class="block font-mono text-[9px] text-cyanGlow uppercase tracking-widest mb-1">Opening Cold Open Hook</span>
           <p class="text-xs italic text-slate-300 leading-relaxed">${cs.hookPreview}</p>
         </div>
 
         <div class="pt-4 border-t border-borderDark/80 flex items-center justify-between gap-2">
           <span class="font-mono text-[10px] tracking-[0.14em] text-slate-400 uppercase">${cs.slug}</span>
-          <span class="font-mono text-[11px] font-bold tracking-wider text-cyanGlow uppercase whitespace-nowrap group-hover:underline">
+          <span class="font-mono text-[11px] font-bold tracking-wider text-cyanGlow uppercase whitespace-nowrap group-hover:translate-x-0.5 transition-transform">
             Open Script Studio ↗
           </span>
         </div>
       `;
       caseStudiesList.appendChild(card);
     });
+
     attachSpotlights();
+    attachMagneticButtons();
 
     // ==========================================
-    // 6. UNIFIED SCRIPT STUDIO MODAL (DIRECTOR VS TELEPROMPTER)
+    // 6. UNIFIED SCRIPT STUDIO MODAL
     // ==========================================
     const sceneModal = document.getElementById("sceneModal");
     const modalScrollContainer = document.getElementById("modalScrollContainer");
@@ -1120,10 +1583,9 @@
       const scrollHeight = modalScrollContainer.scrollHeight - modalScrollContainer.clientHeight;
       const pct = scrollHeight > 0 ? Math.min(100, Math.round((scrollTop / scrollHeight) * 100)) : 0;
       readProgressBar.style.width = `${pct}%`;
-    });
+    }, { passive: true });
 
     function renderModalBodyContent(item) {
-      // Calculate accurate spoken word count & runtime @ 150 WPM
       const spokenWords = item.paragraphs
         .filter(b => b.type !== "cue")
         .map(b => b.text)
@@ -1156,7 +1618,7 @@
           }
           if (block.type === "dialogue") {
             return `
-              <div class="bg-[#0d1620] border-l-2 border-cyanGlow pl-4 py-2.5 pr-3 rounded-r-xl my-3">
+              <div class="bg-bgDark/75 border-l-2 border-cyanGlow pl-4 py-2.5 pr-3 rounded-r-xl my-3">
                 <div class="font-mono text-[10px] font-bold tracking-widest text-cyanGlow uppercase mb-1">${block.speaker}</div>
                 <p class="font-mono text-xs sm:text-sm text-white leading-relaxed">${block.text}</p>
               </div>
@@ -1167,7 +1629,7 @@
       }
     }
 
-    window.openScript = (list, idx, updateHash = true) => {
+    function populateModal(list, idx, updateHash = true) {
       activeList = list;
       currentIndex = idx;
       const item = list[idx];
@@ -1183,18 +1645,41 @@
       document.getElementById("modalCounter").textContent = `${idx + 1} / ${list.length}`;
       readProgressBar.style.width = "0%";
 
-      renderModalBodyContent(item);
+      // Populate Packaging Blueprint inside Modal for Case Studies
+      const packagingBox = document.getElementById("modalPackagingBox");
+      if (item.titleVariants && item.thumbnailConcept) {
+        packagingBox.classList.remove("hidden");
+        document.getElementById("modalPacingSpec").textContent = item.pacingSpec || "150 WPM";
+        document.getElementById("modalTitleVariants").innerHTML = item.titleVariants.map(tv =>
+          `<div class="text-xs text-slate-200"><span class="font-mono text-[10px] text-cyanGlow uppercase mr-1.5">[${tv.angle}]</span>${tv.text}</div>`
+        ).join("");
+        document.getElementById("modalThumbnailNote").textContent = item.thumbnailConcept;
+      } else {
+        packagingBox.classList.add("hidden");
+      }
 
-      sceneModal.classList.remove("hidden");
+      renderModalBodyContent(item);
       modalScrollContainer.scrollTop = 0;
-      document.body.style.overflow = "hidden";
-      document.getElementById("closeSceneModal").focus();
+    }
+
+    window.openScript = (list, idx, updateHash = true) => {
+      const alreadyOpen = !sceneModal.classList.contains("hidden");
+      if (alreadyOpen) {
+        smoothDOMUpdate(() => populateModal(list, idx, updateHash));
+      } else {
+        populateModal(list, idx, updateHash);
+        openAnimatedModal(sceneModal);
+        document.body.style.overflow = "hidden";
+        document.getElementById("closeSceneModal").focus();
+      }
     };
 
     document.getElementById("toggleViewModeBtn").addEventListener("click", () => {
-      isTeleprompterMode = !isTeleprompterMode;
-      renderModalBodyContent(activeList[currentIndex]);
-      modalScrollContainer.scrollTop = 0;
+      smoothDOMUpdate(() => {
+        isTeleprompterMode = !isTeleprompterMode;
+        renderModalBodyContent(activeList[currentIndex]);
+        modalScrollContainer.scrollTop = 0;
+      });
     });
 
     document.getElementById("printScriptBtn").addEventListener("click", () => {
@@ -1202,9 +1687,10 @@
     });
 
     const closeModal = () => {
-      sceneModal.classList.add("hidden");
-      document.body.style.overflow = "";
-      history.replaceState(null, "", window.location.pathname + window.location.search);
+      closeAnimatedModal(sceneModal, () => {
+        document.body.style.overflow = "";
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      });
     };
 
     document.getElementById("closeSceneModal").addEventListener("click", closeModal);
@@ -1221,14 +1707,28 @@
       setTimeout(() => (label.textContent = "Share"), 2000);
     });
 
+    const noteModal = document.getElementById("noteModal");
     document.getElementById("commissionSimilarBtn").addEventListener("click", () => {
       const item = activeList[currentIndex];
-      const isCaseStudy = activeList === caseStudies;
-      closeModal();
-      const selectEl = document.getElementById("projectType");
-      selectEl.value = isCaseStudy ? "YouTube Business / Tech Case Study" : "Short Film / Screenplay";
-      document.getElementById("projectBrief").value = `Hi Ram, I just read "${item.title}" on your portfolio and would love to discuss a similar script...`;
-      noteModal.classList.remove("hidden");
+      closeAnimatedModal(sceneModal, () => {
+        document.body.style.overflow = "";
+        const selectEl = document.getElementById("projectType");
+        selectEl.value = "Free 45-Second Cold Open Hook Audit";
+        document.getElementById("projectBrief").value = `Hi Ram, I just read "${item.title}" on your portfolio. Here is my upcoming video topic for a free 45s cold open hook:\n\nTopic: `;
+        openAnimatedModal(noteModal);
+      });
+    });
+
+    // Rate Card Button Handlers (Upgrade C)
+    document.querySelectorAll(".request-rate-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const pkg = btn.getAttribute("data-package");
+        const selectEl = document.getElementById("projectType");
+        selectEl.value = pkg;
+        document.getElementById("projectBrief").value = `Hi Ram, please share your rate card and availability for: ${pkg}.\n\nChannel / Niche: `;
+        openAnimatedModal(noteModal);
+        setTimeout(() => noteModal.querySelector("input").focus(), 100);
+      });
     });
 
     document.getElementById("prevStoryBtn").addEventListener("click", () => {
@@ -1280,14 +1780,14 @@
     });
 
     // Note Modal
-    const noteModal = document.getElementById("noteModal");
     document.getElementById("openNoteModal").addEventListener("click", () => {
-      noteModal.classList.remove("hidden");
-      noteModal.querySelector("input").focus();
+      document.getElementById("projectType").value = "Free 45-Second Cold Open Hook Audit";
+      openAnimatedModal(noteModal);
+      setTimeout(() => noteModal.querySelector("input").focus(), 100);
     });
-    document.getElementById("closeNoteModal").addEventListener("click", () => noteModal.classList.add("hidden"));
+    document.getElementById("closeNoteModal").addEventListener("click", () => closeAnimatedModal(noteModal));
     noteModal.addEventListener("click", (e) => {
-      if (e.target === noteModal) noteModal.classList.add("hidden");
+      if (e.target === noteModal) closeAnimatedModal(noteModal);
     });
 
     document.getElementById("noteForm").addEventListener("submit", (e) => {
@@ -1297,14 +1797,14 @@
       const msg = document.getElementById("projectBrief").value;
       const subject = `[${type}] Script Inquiry from ${name}`;
       window.location.href = `mailto:charanbathuka1609@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
-      noteModal.classList.add("hidden");
+      closeAnimatedModal(noteModal);
     });
 
     // Keyboard Shortcuts + Focus Trap
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (!sceneModal.classList.contains("hidden")) closeModal();
-        if (!noteModal.classList.contains("hidden")) noteModal.classList.add("hidden");
+        if (!noteModal.classList.contains("hidden")) closeAnimatedModal(noteModal);
       }
       if (!sceneModal.classList.contains("hidden")) {
         if (e.key === "ArrowRight") document.getElementById("nextStoryBtn").click();
