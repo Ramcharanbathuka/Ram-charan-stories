@@ -1,77 +1,68 @@
-import { generateText, generateObject, tool, stepCountIs } from "ai";
-import { google } from "@ai-sdk/google";
-import { createClient } from "@supabase/supabase-js";
-import { z } from "zod";
-
-// 1. Connect to your private Supabase database using Vercel environment variables
-const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
-
-// 2. Define the exact JSON shape the AI must return to your webpage
-const BlueprintSchema = z.object({
-  coldOpenHook: z.string().describe("Punchy 35-45 word cold open hook with zero clichés."),
-  titleAngles: z.array(z.string()).length(3).describe("3 high-CTR YouTube titles."),
-  thumbnailConcept: z.string().describe("Concrete visual thumbnail idea."),
-  retentionScore: z.number().min(1).max(10).describe("Self-critique retention score out of 10.")
-});
-
-// 3. Give the AI Agent a real database tool to save client requests
-const saveLeadTool = tool({
-  description: "Save a creator's name, email, and video topic to Ram's database when they want their free 45s hook delivered.",
-  parameters: z.object({
-    client_name: z.string(),
-    client_email: z.string(),
-    video_topic: z.string(),
-    generated_hook: z.string()
-  }),
-  execute: async (lead) => {
-    const { data, error } = await supabase.from("hook_leads").insert([lead]).select();
-    if (error) return { saved: false, error: error.message };
-    return { saved: true, leadId: data[0].id };
-  }
-});
-
-// 4. Main Vercel Serverless Function (runs whenever your webpage calls /api/agent)
 export default async function handler(req, res) {
-  if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method Not Allowed" });
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
   }
 
   try {
-    const { topic, clientName, clientEmail } = req.body;
-    if (!topic || topic.trim().length < 3) {
-      return res.status(400).json({ error: "Please enter a valid video topic." });
+    const { topic, name, email } = req.body || {};
+    if (!topic || !name || !email) {
+      return res.status(400).json({ error: 'Missing topic, name, or email' });
     }
 
-    const model = google("gemini-2.5-flash");
+    const geminiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY;
+    const supabaseUrl = process.env.SUPABASE_URL;
+    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-    // PHASE 1: Agent drafts the hook & saves the lead to Supabase if name + email were provided
-    const draft = await generateText({
-      model,
-      tools: { saveLead: saveLeadTool },
-      stopWhen: stepCountIs(3),
-      system: `You are Ram Charan, a B.Tech ECE student and high-retention YouTube documentary scriptwriter.
-        Write a gripping 40-word cold open hook using a curiosity gap or paradox. Avoid starting with "Hey guys".
-        If the user included both their name and email, call 'saveLead' to store their request in the database.`,
-      prompt: `Topic: ${topic}\nName: ${clientName || "Anonymous"}\nEmail: ${clientEmail || "Not provided"}`
-    });
+    if (!geminiKey) {
+      return res.status(500).json({ error: 'GEMINI_API_KEY is missing in Vercel' });
+    }
 
-    // PHASE 2: Critic pass polishes the draft and forces it into the clean BlueprintSchema JSON
-    const structured = await generateObject({
-      model,
-      schema: BlueprintSchema,
-      system: "You are a YouTube Retention Editor. Polish the draft hook, generate 3 CTR title angles, a thumbnail concept, and rate it 1-10.",
-      prompt: `Topic: ${topic}\nDraft:\n${draft.text}`
-    });
+    // 1. Call Gemini API directly
+    const prompt = `You are a high-retention YouTube documentary scriptwriter. Write a 5-second scroll-stopping hook blueprint for a video about: "${topic}". Include:
+1) Opening Visual + First Spoken Line (0-5s)
+2) Curiosity Gap / Stakes (5-15s)
+3) Why This Hook Works (1-sentence critique)`;
 
-    // Send the structured result back to index.html
-    return res.status(200).json({
-      blueprint: structured.object,
-      savedToDb: draft.steps.some(s => s.toolCalls.some(tc => tc.toolName === "saveLead"))
-    });
+    const aiRes = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiKey}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }]
+        })
+      }
+    );
+
+    const aiData = await aiRes.json();
+    if (!aiRes.ok) {
+      return res.status(500).json({ error: aiData?.error?.message || 'Gemini API request failed' });
+    }
+
+    const hookText =
+      aiData?.candidates?.[0]?.content?.parts?.[0]?.text || 'No hook generated.';
+
+    // 2. Save lead to Supabase (if configured)
+    if (supabaseUrl && supabaseKey) {
+      await fetch(`${supabaseUrl}/rest/v1/hook_leads`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: supabaseKey,
+          Authorization: `Bearer ${supabaseKey}`,
+          Prefer: 'return=minimal'
+        },
+        body: JSON.stringify({
+          client_name: name,
+          client_email: email,
+          video_topic: topic,
+          generated_hook: hookText
+        })
+      });
+    }
+
+    return res.status(200).json({ hook: hookText, result: hookText });
   } catch (err) {
-    return res.status(500).json({ error: err.message });
+    return res.status(500).json({ error: err.message || 'Server error' });
   }
 }
