@@ -5,10 +5,9 @@ export default async function handler(req, res) {
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-
-    const topic = body.topic || body.videoTopic || body.video_topic || body.prompt;
-    const name = body.name || body.clientName || body.client_name || 'Guest';
-    const email = body.email || body.clientEmail || body.client_email || 'no-email@provided.com';
+    const topic = (body.topic || '').trim();
+    const clientName = (body.clientName || 'Guest').trim();
+    const clientEmail = (body.clientEmail || '').trim();
 
     if (!topic) {
       return res.status(400).json({ error: 'Please enter a video topic.' });
@@ -22,30 +21,18 @@ export default async function handler(req, res) {
       return res.status(500).json({ error: 'GEMINI_API_KEY is missing in Vercel' });
     }
 
-    const prompt = `You are a high-retention YouTube documentary scriptwriter. Write a 5-second scroll-stopping hook blueprint for a video about: "${topic}".
-Return ONLY valid JSON (no markdown fences) with this exact structure:
+    const prompt = `You are a high-retention YouTube tech & business documentary producer.
+Create a self-critiqued hook blueprint for a video about: "${topic}".
+Return ONLY valid JSON (no markdown fences) matching this exact schema:
 {
-  "critique": "1-sentence retention critique of why this hook stops the scroll",
-  "hooks": [
-    {
-      "title": "0-5s Opening Visual + First Spoken Line",
-      "script": "Exact spoken line and visual direction",
-      "retentionScore": "9.4/10",
-      "critique": "Why this beats average intros"
-    },
-    {
-      "title": "5-15s Curiosity Gap & Stakes",
-      "script": "Exact escalation line that locks in watch time",
-      "retentionScore": "9.2/10",
-      "critique": "How this builds open loops"
-    },
-    {
-      "title": "15-30s Thesis Payoff Setup",
-      "script": "Transition into the core documentary story",
-      "retentionScore": "9.1/10",
-      "critique": "Maintains narrative momentum"
-    }
-  ]
+  "retentionScore": 9.3,
+  "coldOpenHook": "A punchy, scroll-stopping 45-second spoken cold open hook with a visual opening cue and curiosity gap.",
+  "titleAngles": [
+    "Curiosity-gap YouTube title angle",
+    "Contrarian / counter-intuitive YouTube title angle",
+    "Data-driven / high-stakes YouTube title angle"
+  ],
+  "thumbnailConcept": "Specific high-CTR visual composition and 3-word bold thumbnail text."
 }`;
 
     const aiRes = await fetch(
@@ -71,16 +58,29 @@ Return ONLY valid JSON (no markdown fences) with this exact structure:
       parsed = JSON.parse(rawText);
     } catch {
       parsed = {
-        critique: 'High-retention hook generated.',
-        hooks: [{ title: '5-Second Hook', script: rawText, retentionScore: '9.3/10', critique: 'Stops the scroll immediately.' }]
+        retentionScore: 9.1,
+        coldOpenHook: rawText,
+        titleAngles: [
+          `The Hidden Truth Behind ${topic}`,
+          `Why Everyone Got ${topic} Wrong`,
+          `How ${topic} Actually Works`
+        ],
+        thumbnailConcept: `High-contrast visual breakdown of ${topic} with 3-word bold hook text.`
       };
     }
 
-    const hookArray = Array.isArray(parsed.hooks) ? parsed.hooks : [];
-    const formattedText = hookArray.map(h => `${h.title}: ${h.script}`).join('\n\n') || rawText;
+    const blueprint = {
+      retentionScore: parsed.retentionScore || 9.2,
+      coldOpenHook: parsed.coldOpenHook || rawText,
+      titleAngles: Array.isArray(parsed.titleAngles) && parsed.titleAngles.length > 0
+        ? parsed.titleAngles
+        : [`The Untold Story of ${topic}`, `Why ${topic} Changes Everything`, `Inside ${topic}`],
+      thumbnailConcept: parsed.thumbnailConcept || `Split-screen high-contrast visual of ${topic}.`
+    };
 
-    if (supabaseUrl && supabaseKey) {
-      await fetch(`${supabaseUrl}/rest/v1/hook_leads`, {
+    let savedToDb = false;
+    if (supabaseUrl && supabaseKey && clientEmail) {
+      const dbRes = await fetch(`${supabaseUrl}/rest/v1/hook_leads`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -89,24 +89,18 @@ Return ONLY valid JSON (no markdown fences) with this exact structure:
           Prefer: 'return=minimal'
         },
         body: JSON.stringify({
-          client_name: name,
-          client_email: email,
+          client_name: clientName || 'Guest',
+          client_email: clientEmail,
           video_topic: topic,
-          generated_hook: formattedText
+          generated_hook: blueprint.coldOpenHook
         })
       });
+      savedToDb = dbRes.ok;
     }
 
     return res.status(200).json({
-      hooks: hookArray,
-      blueprints: hookArray,
-      steps: hookArray,
-      items: hookArray,
-      variants: hookArray,
-      data: hookArray,
-      critique: parsed.critique || 'Optimized for 5-second scroll retention.',
-      hook: formattedText,
-      result: formattedText
+      savedToDb,
+      blueprint
     });
   } catch (err) {
     return res.status(500).json({ error: err.message || 'Server error' });
